@@ -3,41 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proxmox Cluster with QDevice & Data Center Manager</title>
+  <title>Proxmox Cluster with QDevice &amp; Data Center Manager | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Blog_Post.css">
-
-  <!-- Social Embed -->
-  <meta property="og:title" content="Holden Weber – IT Blog">
-  <meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-  <meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-  <meta property="og:url" content="https://holdenweber.com/">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Step-by-step guide to building a Proxmox cluster with a QDevice for quorum and linking it to Data Center Manager for centralized monitoring.">
+  <link rel="canonical" href="https://holdenweber.com/proxmox_cluster_qdevice_datacenter_manager.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Proxmox Cluster with QDevice &amp; Data Center Manager">
+  <meta property="og:description" content="Step-by-step guide to building a Proxmox cluster with a QDevice for quorum and linking it to Data Center Manager for centralized monitoring.">
+  <meta property="og:image" content="https://holdenweber.com/images/proxmox_cluster_qdevice_datacenter_manager/image3.png">
+  <meta property="og:url" content="https://holdenweber.com/proxmox_cluster_qdevice_datacenter_manager.html">
+  <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Hamburger Menu -->
-  <span onclick="openNav()">
-    <div class="hamburger" id="hamburger">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </span>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
 
-  <header>
-    <h1>Proxmox Cluster with QDevice & Data Center Manager</h1>
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
 
-  <main>
+  <header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>Proxmox Cluster with QDevice & Data Center Manager</h1>
+    <p class="post-meta"><time datetime="2026-01-19">January 19, 2026</time> · 2 min read</p>
+  </header>
+
+  <main id="main-content">
     <section>
       <h2>Introduction</h2>
       <p>I am setting up another Proxmox server and making a cluster with my current one. I will then install and setup Proxmox Data Center to have a dashboard to view my Proxmox environment.</p>
@@ -49,12 +60,12 @@
       <h3>Main Node Configuration</h3>
       <p>On the main node, create the cluster with the command:</p>
       <pre>pvecm create homelab</pre>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image1.png" alt="Cluster creation output" width="100%">
+      <img src="images/proxmox_cluster_qdevice_datacenter_manager/image1.png" alt="Cluster creation output" width="100%">
       <p><em>Fig 1: Creating the Proxmox Cluster</em></p>
 
       <p>Check cluster status:</p>
       <pre>pvecm status</pre>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image2.png" alt="Primary node status" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image2.png" alt="Primary node status" width="100%">
       <p><em>Fig 2: Primary node status</em></p>
     </section>
 
@@ -62,12 +73,12 @@
       <h3>Node 2 Configuration</h3>
       <p>Join node 2 to the cluster (replace IP with primary node's IP):</p>
       <pre>pvecm add 172.16.1.24</pre>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image3.png" alt="Node 2 join output" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image3.png" alt="Node 2 join output" width="100%">
       <p><em>Fig 3: Node 2 added to cluster</em></p>
 
       <p>Verify nodes:</p>
       <pre>pvecm nodes</pre>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image4.png" alt="Cluster nodes list" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image4.png" alt="Cluster nodes list" width="100%">
       <p><em>Fig 4: Cluster nodes listing</em></p>
     </section>
 
@@ -84,7 +95,7 @@
       <h3>Configuration Steps</h3>
       <p>Set a static IP for the QDevice:</p>
       <pre>nano /etc/network/interfaces</pre>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image5.png" alt="Static IP config" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image5.png" alt="Static IP config" width="100%">
       <p><em>Fig 5: Configuring static IP</em></p>
 
       <p>Install corosync on QDevice:</p>
@@ -103,14 +114,14 @@ PasswordAuthentication yes
 
       <p>Verify quorum:</p>
       <pre>pvecm status</pre>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image2.png" alt="Cluster status with QDevice" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image2.png" alt="Cluster status with QDevice" width="100%">
       <p><em>Fig 6: Cluster status showing quorum</em></p>
     </section>
 
     <section>
       <h2>Proxmox Web UI Overview</h2>
       <p>View your nodes in the web UI:</p>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image5.png" alt="Proxmox nodes in web UI" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image5.png" alt="Proxmox nodes in web UI" width="100%">
       <p><em>Fig 7: Nodes visible in Proxmox web interface</em></p>
     </section>
 
@@ -129,29 +140,29 @@ PasswordAuthentication yes
 
       <h3>Linking with Cluster</h3>
       <p>In DCM: Remotes → Add → Proxmox VE. Enter server IP and port.</p>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image13.png" alt="Add Proxmox remote" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image13.png" alt="Add Proxmox remote" width="100%">
       <p><em>Fig 8: Adding Proxmox remote</em></p>
 
       <h3>Creating and Using API Token</h3>
       <p>Generate token on primary node (Datacenter → Permissions → API Tokens → Add):</p>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image14.png" alt="Create API token" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image14.png" alt="Create API token" width="100%">
       <p><em>Fig 9: Creating API token</em></p>
 
       <p>Copy Token ID and Secret into DCM remote setup:</p>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image9.png" alt="Token ID and Secret" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image9.png" alt="Token ID and Secret" width="100%">
       <p><em>Fig 10: Token credentials</em></p>
 
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image10.png" alt="DCM remote setup" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image10.png" alt="DCM remote setup" width="100%">
       <p><em>Fig 11: Configuring remote in DCM</em></p>
 
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image7.png" alt="DCM summary" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image7.png" alt="DCM summary" width="100%">
       <p><em>Fig 12: Summary of remote setup</em></p>
     </section>
 
     <section>
       <h2>Accessing Dashboard</h2>
       <p>View cluster information in DCM dashboard:</p>
-      <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image3.png" alt="DCM dashboard" width="100%">
+      <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image3.png" alt="DCM dashboard" width="100%">
       <p><em>Fig 13: Data Center Manager dashboard</em></p>
     </section>
   </main>

@@ -1,0 +1,376 @@
+/* =========================================================
+   base.css — shared styles for every page
+   Colors, type, the top bar and the menu live here.
+   Each page stylesheet only adds what that page needs.
+========================================================= */
+
+:root {
+  /* Type */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Color */
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #f2f1ec;
+  --line: #e3e1da;
+  --ink: #1b1f24;
+  --text: #2b3138;
+  --muted: #5d6670;
+  --accent: #1a6fdb;
+  --accent-dark: #1457ad;
+  --accent-soft: #e8f0fb;
+  --term: #16202b;      /* terminal / dark panels */
+  --term-green: #3fb96b;
+
+  /* Shape */
+  --radius: 6px;
+
+  /* Layout */
+  --bar-h: 60px;
+  --gutter: clamp(16px, 4vw, 32px);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-h) + 16px);
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Links & focus ---------- */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #cfe0f8;
+  color: var(--ink);
+}
+
+/* ---------- Top bar ---------- */
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Logo written like a shell prompt: holden@weber:~$ */
+.brand {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand-user {
+  color: #23854a;
+  font-weight: 600;
+}
+
+.brand-path {
+  color: var(--accent);
+}
+
+.brand-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.brand:hover .brand-cursor {
+  opacity: 0.7;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Navigation: plain links on desktop ---------- */
+.sidenav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.sidenav a {
+  position: relative;
+  padding: 4px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sidenav a:hover {
+  color: var(--ink);
+}
+
+.sidenav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.sidenav a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Menu button: only on small screens */
+.hamburger {
+  display: none;
+  position: relative;
+  z-index: 1002;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hamburger .line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.hamburger.active .line {
+  background: #e6e9ed;
+}
+
+.hamburger.active .line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active .line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Navigation: slide-in panel on small screens ---------- */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .sidenav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1001;
+    width: min(80vw, 280px);
+    height: 100vh;
+    height: 100dvh;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: calc(var(--bar-h) + 12px) 0 24px;
+    background: var(--term);
+    /* hidden panels must not be reachable with the keyboard */
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 0.3s ease, visibility 0s linear 0.3s, box-shadow 0.3s ease;
+  }
+
+  .sidenav.open {
+    visibility: visible;
+    transform: none;
+    box-shadow: 0 0 0 100vmax rgba(10, 14, 20, 0.45); /* dims the page */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .sidenav a {
+    padding: 14px 28px;
+    border-left: 3px solid transparent;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: #c9d1d9;
+  }
+
+  .sidenav a::before {
+    content: '> ';
+    color: #5f6b78;
+  }
+
+  .sidenav a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .sidenav a[aria-current="page"] {
+    color: #ffffff;
+    border-left-color: var(--term-green);
+  }
+
+  .sidenav a[aria-current="page"]::before {
+    color: var(--term-green);
+  }
+
+  .sidenav a[aria-current="page"]::after {
+    display: none;
+  }
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  color: #ffffff;
+}
+
+/* ---------- Page title area (blog and posts) ---------- */
+.page-header {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(36px, 7vw, 64px) var(--gutter) 0;
+}
+
+.page-header h1 {
+  font-size: clamp(1.9rem, 4.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.page-header p {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.button:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #ffffff;
+}
+
+/* ---------- Utilities ---------- */
+.text-center {
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

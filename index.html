@@ -3,48 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home - Holden Weber</title>
+  <title>Holden Weber | Network Administrator</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Home_style.css" />
-  <link rel="stylesheet" href="hamburger.css" />
-  <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
+  <meta name="description" content="Holden Weber, network administrator: hands-on networking labs, CCNP notes, Linux, automation, and home lab write-ups.">
+  <link rel="canonical" href="https://holdenweber.com/">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Holden Weber | Network Administrator">
+  <meta property="og:description" content="Holden Weber, network administrator: hands-on networking labs, CCNP notes, Linux, automation, and home lab write-ups.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
 
-  <!-- Side Navigation -->
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Hamburger Menu -->
-  <div class="hamburger" onclick="openNav()">
-    <div class="line"></div>
-    <div class="line"></div>
-    <div class="line"></div>
-  </div>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+  </header>
 
   <!-- Video Background -->
-  <video autoplay muted loop id="myVideo">
+  <video autoplay muted loop playsinline preload="auto" poster="videos/HomeVideo-poster.jpg" id="myVideo" aria-hidden="true">
     <source src="videos/HomeVideo.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
   </video>
 
   <!-- Gradient Overlay -->
   <div class="video-overlay"></div>
 
   <!-- Main Content -->
-  <main class="content">
+  <main id="main-content" class="content">
     <h1 class="name">Holden Weber</h1>
     <p class="job-title">Network Administrator</p>
 
@@ -54,45 +62,87 @@
 
     <div class="explore-button">
       <a href="Blog.html" class="explore-link">Explore Blog</a>
+      <a href="about.html" class="explore-link secondary">About Me</a>
     </div>
+
+    <ul class="social-links">
+      <li><a href="https://www.linkedin.com/in/holden-weber/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/ipconfig2" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="Holden_Weber_Resume.html">Resume</a></li>
+    </ul>
   </main>
 
-  <footer style="position: fixed; bottom: 20px; width: 100%; text-align: center; color: #81c784; font-size: 0.9rem;">
-    © 2026 Holden Weber
+  <footer class="site-footer">
+    © <span id="year">2026</span> Holden Weber
   </footer>
 
   <script src="myscripts.js"></script>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const namespace = 'holdenweber.com';
-  const name = 'homepage';
+// Respect visitors who prefer less motion: show the still poster instead of the video
+const bgVideo = document.getElementById('myVideo');
+if (bgVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  bgVideo.removeAttribute('autoplay');
+  bgVideo.pause();
+}
+// Copyright year updates itself every January
+document.getElementById('year').textContent = new Date().getFullYear();
 
+// ===== Website visit counter (CounterAPI v2) =====
+// Create a free workspace with this exact name at https://counterapi.dev
+// (or change the name here to match the workspace you created).
+const COUNTER_WORKSPACE = 'holdenweber';
+const COUNTER_NAME = 'homepage';
+
+document.addEventListener('DOMContentLoaded', () => {
   const adDiv = document.querySelector('.ad');
   if (!adDiv) return;
 
-  // check if counter already exists
-  let viewEl = adDiv.querySelector('.clean-counter');
-  if (!viewEl) {
-    viewEl = document.createElement('div');
-    viewEl.className = 'clean-counter';
-    viewEl.textContent = 'Loading views...';
-    adDiv.appendChild(viewEl);
+  const viewEl = document.createElement('div');
+  viewEl.className = 'clean-counter';
+  viewEl.hidden = true; // only shown once a real number comes back
+  adDiv.appendChild(viewEl);
+
+  const show = (count) => {
+    viewEl.textContent = `Website visits: ${Number(count).toLocaleString()}`;
+    viewEl.hidden = false;
+  };
+
+  // The service has used different field names over time, so accept any of them
+  const readCount = (json) => {
+    const sources = [json && json.data, json];
+    for (const src of sources) {
+      if (!src || typeof src !== 'object') continue;
+      for (const key of ['up_count', 'value', 'count']) {
+        const n = Number(src[key]);
+        if (src[key] !== undefined && src[key] !== null && Number.isFinite(n)) return n;
+      }
+    }
+    return null;
+  };
+
+  // Count each visitor once per browser session, so refreshing doesn't add visits
+  const SESSION_KEY = 'hw-visit-count';
+  const saved = sessionStorage.getItem(SESSION_KEY);
+  if (saved !== null) {
+    show(saved);
+    return;
   }
 
-  // increment and get count from CounterAPI
-  fetch(`https://api.counterapi.dev/v1/${namespace}/${name}/up`)
-    .then(res => res.json())
-    .then(data => {
-      if (data && data.count !== undefined) {
-        viewEl.textContent = `Website Visits: ${data.count}`;
-      } else {
-        viewEl.textContent = 'Website Visits: N/A';
-      }
+  fetch(`https://api.counterapi.dev/v2/${encodeURIComponent(COUNTER_WORKSPACE)}/${encodeURIComponent(COUNTER_NAME)}/up`)
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
     })
-    .catch(err => {
-      console.error('CounterAPI error:', err);
-      viewEl.textContent = 'Website Visits: N/A';
+    .then((json) => {
+      const count = readCount(json);
+      if (count === null) throw new Error('No count in response');
+      sessionStorage.setItem(SESSION_KEY, String(count));
+      show(count);
+    })
+    .catch((err) => {
+      // Leave the line hidden instead of showing "N/A"
+      console.warn('Visit counter unavailable:', err.message);
     });
 });
 </script>

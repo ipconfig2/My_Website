@@ -3,40 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FreePBX Multi-Site Homelab: SIP Trunks, Extensions, and Advanced Setup</title>
+  <title>FreePBX Multi-Site Homelab: SIP Trunks, Extensions, and Advanced Setup | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Blog_Post.css">
-  <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
+  <meta name="description" content="Comprehensive guide to building a multi-site FreePBX homelab, including SIP trunk configuration, extension setup, mapping Sangoma S505 phones, and troubleshooting common issues.">
+  <link rel="canonical" href="https://holdenweber.com/freepbx-multi-site-homelab-sip-trunks-extensions-a.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="FreePBX Multi-Site Homelab: SIP Trunks, Extensions, and Advanced Setup">
+  <meta property="og:description" content="Comprehensive guide to building a multi-site FreePBX homelab, including SIP trunk configuration, extension setup, mapping Sangoma S505 phones, and troubleshooting common issues.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/freepbx-multi-site-homelab-sip-trunks-extensions-a.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <span onclick="openNav()">
-    <div class="hamburger">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </span>
-<body>
-<header>
-    <h1>FreePBX Multi-Site Homelab: SIP Trunks, Extensions, and Advanced Setup</h1>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
-<body>
-<main>
+<header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>FreePBX Multi-Site Homelab: SIP Trunks, Extensions, and Advanced Setup</h1>
+    <p class="post-meta"><time datetime="2026-02-08">February 8, 2026</time> · 9 min read</p>
+  </header>
+<main id="main-content">
 <section>
       <h2>Introduction</h2>
       <p>We wanted to build a phone system in our homelabs. Each of us set up a FreePBX server, purchased a VoIP phone, and configured trunks between our servers to make it work. This setup simulates internal phone calling, with plans to add external calling in the future.</p>

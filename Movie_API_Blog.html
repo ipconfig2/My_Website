@@ -3,41 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie Ranker</title>
+  <title>Movie Ranker | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico">
-    <link rel="stylesheet" href="Blog_Post.css">
-    <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
-  </head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="Blog_Post.css">
+  <meta name="description" content="Discover, rank, and read AI-generated summaries of your favorite movies with a cinematic dark-themed interface.">
+  <link rel="canonical" href="https://holdenweber.com/Movie_API_Blog.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Movie Ranker">
+  <meta property="og:description" content="Discover, rank, and read AI-generated summaries of your favorite movies with a cinematic dark-themed interface.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/Movie_API_Blog.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
+</head>
   <body>
-    <div id="mySidenav" class="sidenav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="Blog.html">Blog</a>
       <a href="about.html">About Me</a>
       <a href="Holden_Weber_Resume.html">Resume</a>
-    </div>
+    </nav>
 
-    <!-- Use any element to open the sidenav -->
-    <span onclick="openNav()">
-      <div class="hamburger">
-        <div class="line"></div>
-        <div class="line"></div>
-        <div class="line"></div>
-    </div>
-    </span>
-</head>
-<body>
-  <header>
-    <h1>Movie Ranker</h1>
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
-  <main>
+  <header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>Movie Ranker</h1>
+    <p class="post-meta"><time datetime="2024-03-14">March 14, 2024</time> · 2 min read</p>
+  </header>
+  <main id="main-content">
     <section>
         <h2>Introducing Movie Ranker</h2>
         <p>Looking for a reliable source to explore movies and get quick summaries? Look no further than Movie Ranker, a sleek web application powered by Azure Cosmos DB and the Hugging Face API.</p>

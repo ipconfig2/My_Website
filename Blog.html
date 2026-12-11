@@ -3,47 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog</title>
+  <title>Blog | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Blog.css">
-  <link rel="stylesheet" href="hamburger.css">
-  <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
+  <meta name="description" content="Networking labs, CCNP study notes, Linux, automation, and home lab write-ups by Holden Weber.">
+  <link rel="canonical" href="https://holdenweber.com/Blog.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Blog | Holden Weber">
+  <meta property="og:description" content="Networking labs, CCNP study notes, Linux, automation, and home lab write-ups by Holden Weber.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/Blog.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
 
-  <!-- Side navigation -->
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Hamburger icon -->
-  <div class="hamburger" onclick="openNav()">
-    <div class="line"></div>
-    <div class="line"></div>
-    <div class="line"></div>
-  </div>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+  </header>
 
   <!-- Page heading -->
-  <header>
+  <header class="page-header blog-header">
     <h1>Blog Posts</h1>
+    <p class="blog-intro">Networking labs, CCNP notes, Linux, and home lab projects.</p>
+    <div class="search-box">
+      <label for="post-search" class="visually-hidden">Search posts</label>
+      <input type="search" id="post-search" placeholder="Search posts" autocomplete="off">
+    </div>
+    <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
   </header>
 
   <!-- Blog posts container -->
-  <main class="posts-container">
+  <main id="main-content" class="posts-container">
 
 <div class="post-card"> 
-    <img src="images/1.1-blog/SD_ACCESS.png" alt="CCNP_Network_Design" class="post-image"> 
+    <img src="images/1.1-blog/SD_ACCESS.png" alt="Cisco SD-Access fabric site sizes diagram" class="post-image"> 
     <h2><a href="High-level-Network-Design-(CCNP-NOTES).html">High-level-Network-Design-(CCNP-NOTES)</a></h2> 
     <span class="date">08/08/2026</span> 
     <p class="excerpt">A practical, real-world look at how large-scale networks are actually put together. We cut through the academic theory to break down 2-tier architectures, 3-tier hierarchical topologies, and modern software-defined fabric designs.</p> 
@@ -53,7 +68,7 @@
 
 
 <div class="post-card">
-    <img src="images\Engineering-Gateway-Redundancy-With-FHRP\Diagram.png" alt="FHRP_Lab" class="post-image">
+    <img loading="lazy" decoding="async" src="images/Engineering-Gateway-Redundancy-With-FHRP/Diagram.png" alt="FHRP lab topology diagram" class="post-image">
     <h2><a href="Engineering Gateway Redundancy With FHRP (CCNP LAB).html">Engineering Gateway Redundancy With FHRP</a></h2>
     <span class="date">03/22/2026</span>
     <p class="excerpt">A hands-on CCNP lab exploring First Hop Redundancy Protocols (HSRP, VRRP, and GLBP). This post walks through configuration, failover testing, and advanced features like interface tracking and IP SLA to demonstrate real world gateway redundancy.</p>
@@ -61,7 +76,7 @@
    </div>
 
 <div class="post-card">
-    <img src="images/Blog-Pics/FHRP.png" class="post-image">
+    <img loading="lazy" decoding="async" src="images/Blog-Pics/FHRP.png" alt="FHRP topology diagram" class="post-image">
     <h2><a href="FHRP-Under-the-Hood.html">FHRP Under the Hood (CCNP Notes)</a></h2>
     <span class="date">03/22/2026</span>
     <p class="excerpt">Detailed CCNP notes covering First Hop Redundancy Protocols (FHRPs). Includes HSRP, VRRP, and GLBP, along with analysis of Route Processor redundancy.</p>
@@ -69,7 +84,7 @@
    </div>
 
 <div class="post-card">
-    <img src="images\Engineering-Network-Address-Translation-Static-Dynamic-and-PAT\diagram.png" alt="NAT_Lab" class="post-image">
+    <img loading="lazy" decoding="async" src="images/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT/diagram.png" alt="NAT lab topology diagram" class="post-image">
     <h2><a href="Engineering-Network-Address-Translation-Static-Dynamic-and-PAT.html">Engineering Network Address Translation: Static, Dynamic, and PAT</a></h2>
     <span class="date">03/14/2026</span>
     <p class="excerpt">Detailed CCNP lab covering Network Address Translation (NAT). Includes configuration and verification of Static NAT, Dynamic NAT, and NAT Overload (PAT), along with analysis of translation tables and timeout behavior. Designed to provide clear, hands-on guidance for understanding NAT in practical network environments.</p>
@@ -78,7 +93,7 @@
 
 
 <div class="post-card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/NAT_Concept-en.svg" alt="NAT_Lab" class="post-image">
+    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/NAT_Concept-en.svg" alt="NAT concept diagram" class="post-image">
     <h2><a href="Essentials-of-Network-Address-Translation-Under-the-Hood.html">Essentials of Network Address Translation Under the Hood (CCNP Notes)</a></h2>
     <span class="date">03/14/2026</span>
     <p class="excerpt">Comprehensive CCNP notes on the essentials of Network Address Translation (NAT). Covers Static NAT, Dynamic NAT, and PAT, along with NAT tables, timeout values, and verification commands. Clear explanations and examples make it a practical reference for CCNP studies and real-world NAT configurations.</p>
@@ -86,7 +101,7 @@
    </div>
 
 <div class="post-card">
-    <img src="images\How_to_Setup_Self_Hosted_Spotify_tracking_with_your_spotify\your-spotify-dashboard.png" alt="PBR_Lab" class="post-image">
+    <img loading="lazy" decoding="async" src="images/How_to_Setup_Self_Hosted_Spotify_tracking_with_your_spotify/your-spotify-dashboard.png" alt="Your Spotify analytics dashboard" class="post-image">
     <h2><a href="Self-Hosting_Your_Spotify_ A_Personal_Spotify_Analytics_Dashboard.html">Self-Hosting Your Spotify: A Personal Spotify Analytics Dashboard</a></h2>
     <span class="date">03/08/2026</span>
     <p class="excerpt">Learn how to self-host a personal Spotify analytics dashboard and gain insights into your listening habits anytime.</p>
@@ -94,7 +109,7 @@
    </div>
 
 <div class="post-card">
-    <img src="images\Blog-Pics\Engineering_Packet_Flow_Control_with_Policy-Based_Routing_Cover.png" alt="PBR_Lab" class="post-image">
+    <img loading="lazy" decoding="async" src="images/Blog-Pics/Engineering_Packet_Flow_Control_with_Policy-Based_Routing_Cover.png" alt="Policy-based routing lab cover" class="post-image">
     <h2><a href="Engineering-Packet-Flow-Control-with-Policy-Based-Routing-and-Basic-IP-SLA-(CCNP Lab).html">Engineering Packet Flow Control with Policy-Based Routing and Basic IP SLA</a></h2>
     <span class="date">03/07/2026</span>
     <p class="excerpt">In this lab, you will learn to implement Policy-Based Routing (PBR) to control packet flow and use Basic IP SLA for path monitoring and failover.</p>
@@ -102,7 +117,7 @@
    </div>
 
    <div class="post-card">
-    <img src="https://img-c.udemycdn.com/course/480x270/5266196_a367_3.jpg" alt="PBR_Lab" class="post-image">
+    <img loading="lazy" decoding="async" src="https://img-c.udemycdn.com/course/480x270/5266196_a367_3.jpg" alt="Policy-based routing" class="post-image">
     <h2><a href="Policy-Based-Routing-and-Route-Maps-Under-The-Hood-(CCNP Notes).html">Policy-Based Routing and Route Maps Under The Hood (CCNP Notes)</a></h2>
     <span class="date">03/07/2026</span>
     <p class="excerpt">Policy-Based Routing (PBR) gives network engineers the ability to override traditional destination-based routing and steer traffic based on specific policies. In these CCNP notes, we break down how PBR works under the hood using route-maps, ACLs, and interface policies. Learn how routers evaluate packet attributes, apply policy decisions, and redirect traffic to meet business or network design requirements.</p>
@@ -110,7 +125,7 @@
    </div>
 
 <div class="post-card">
-    <img src="images\Engineering_BGP_From_Peering_to_Policy\Diagram.png" alt="BGP_Lab" class="post-image">
+    <img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/Diagram.png" alt="BGP lab topology diagram" class="post-image">
     <h2><a href="Engineering_BGP_From_Peering_to _Policy.html">Engineering BGP From Peering to Policy</a></h2>
     <span class="date">02/28/2026</span>
     <p class="excerpt">In this BGP lab, eBGP and iBGP sessions use loopbacks with OSPF redistribution, route reflectors or confederations solve iBGP scaling, path selection is controlled via weight, local preference, AS-path, and MED, and security is enforced with filtering, communities, TTL security, and peer authentication for stable, predictable routing.</p>
@@ -118,14 +133,14 @@
    </div>
 
 <div class="post-card"> 
-  <img src="https://blog.apnic.net/wp-content/uploads/2018/01/BGP_bulge_banner-555x202.png?v=3a7ee9234c1404ab103d1da804f094e4327e6d0921c1146657bb6c57fe4a197e" alt="BGP_Notes" class="post-image"> <h2>
+  <img loading="lazy" decoding="async" src="https://blog.apnic.net/wp-content/uploads/2018/01/BGP_bulge_banner-555x202.png?v=3a7ee9234c1404ab103d1da804f094e4327e6d0921c1146657bb6c57fe4a197e" alt="BGP" class="post-image"> <h2>
     <a href="BGP_CCNP_NOTES.html">BGP Under the Hood (CCNP Notes)</a></h2> 
     <span class="date">02/28/2026</span> <p class="excerpt">BGP is policy-driven, not performance-driven. Learn how eBGP vs iBGP, path attributes, route-maps, and communities control traffic, prevent loops, and secure your network. Scale smarter with Route Reflectors, Confederations, and modern security like MD5 and RPKI.</p> 
     <a href="BGP_CCNP_NOTES.html" class="read-more">Read More →</a> 
   </div>
 
    <div class="post-card">
-    <img src="https://community.freepbx.org/uploads/default/original/2X/6/6c4e3c52f3dbf77d7f6d89a442e9c0ae3fa9c59f.jpg" alt="FreePBX Multi-Site" class="post-image">
+    <img loading="lazy" decoding="async" src="https://community.freepbx.org/uploads/default/original/2X/6/6c4e3c52f3dbf77d7f6d89a442e9c0ae3fa9c59f.jpg" alt="FreePBX multi-site setup" class="post-image">
     <h2><a href="freepbx-multi-site-homelab-sip-trunks-extensions-a.html">FreePBX Multi-Site Homelab: SIP Trunks, Extensions, and Advanced Setup</a></h2>
     <span class="date">02/08/2026</span>
     <p class="excerpt">Comprehensive guide to building a multi-site FreePBX homelab, including SIP trunk configuration, extension setup, mapping Sangoma S505 phones, and troubleshooting common issues.</p>
@@ -134,7 +149,7 @@
 
 
    <div class="post-card">
-    <img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/Diagram.png" alt="Proxmox Cluster" class="post-image">
+    <img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/Diagram.png" alt="IPsec hub-and-spoke topology diagram" class="post-image">
     <h2><a href="IPSec_Hub.html">IPsec at Scale: Hub-and-Spoke Design for NATed Sites</a></h2>
     <span class="date">02/06/2026</span>
     <p class="excerpt">Step-by-step guide to building a hub-and-spoke IPsec VPN using pfSense, OPNsense, and a StrongSwan hub to securely connect NATed and dynamically addressed networks.</p>
@@ -142,7 +157,7 @@
    </div>
 
    <div class="post-card">
-    <img src="/images/proxmox_cluster_qdevice_datacenter_manager/image3.png" alt="Proxmox Cluster" class="post-image">
+    <img loading="lazy" decoding="async" src="images/proxmox_cluster_qdevice_datacenter_manager/image3.png" alt="Proxmox cluster screenshot" class="post-image">
     <h2><a href="proxmox_cluster_qdevice_datacenter_manager.html">Proxmox Cluster with QDevice & Data Center Manager</a></h2>
     <span class="date">01/19/2026</span>
     <p class="excerpt">Step-by-step guide to building a Proxmox cluster with a QDevice for quorum and linking it to Data Center Manager for centralized monitoring.</p>
@@ -150,7 +165,7 @@
    </div>
 
     <div class="post-card">
-      <img src="https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/media/sql-database-projects/project-files.png?view=sql-server-ver17" alt="SQL Database" class="post-image">
+      <img loading="lazy" decoding="async" src="https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/media/sql-database-projects/project-files.png?view=sql-server-ver17" alt="SQL database project" class="post-image">
       <h2><a href="SQL.html">SQL Database Management for a Medical System</a></h2>
       <span class="date">10/11/2024</span>
       <p class="excerpt">Build a relational database to manage patients, physicians, visits, and payments with automation for smoother workflow.</p>
@@ -158,7 +173,7 @@
     </div>
 
     <div class="post-card">
-      <img src="https://www.linux.com/images/stories/66866/jack_wifi_a.png" alt="Wireless Linux" class="post-image">
+      <img loading="lazy" decoding="async" src="https://www.linux.com/images/stories/66866/jack_wifi_a.png" alt="Wireless Linux" class="post-image">
       <h2><a href="WirelessLinux.html">Wireless Linux LAN</a></h2>
       <span class="date">09/13/2024</span>
       <p class="excerpt">Learn how to monitor and secure wireless networks on Linux using Aircrack-ng, Kismet, and Fern WiFi Cracker.</p>
@@ -166,7 +181,7 @@
     </div>
 
     <div class="post-card">
-      <img src="https://eventussecurity.com/wp-content/uploads/2024/05/How-does-VPN-work-01.webp" alt="VPN" class="post-image">
+      <img loading="lazy" decoding="async" src="https://eventussecurity.com/wp-content/uploads/2024/05/How-does-VPN-work-01.webp" alt="How a VPN works" class="post-image">
       <h2><a href="VPN_Essay.html">VPN Essay</a></h2>
       <span class="date">04/29/2024</span>
       <p class="excerpt">Explore how VPNs work, their protocols, and the difference between hardware and software VPN solutions.</p>
@@ -174,7 +189,7 @@
     </div>
 
     <div class="post-card">
-      <img src="images/Blog-Pics/zabbix.png" alt="Zabbix SNMP" class="post-image">
+      <img loading="lazy" decoding="async" src="images/Blog-Pics/zabbix.png" alt="Zabbix SNMP monitoring" class="post-image">
       <h2><a href="ZabbixSNMP.html">Zabbix SNMP Project</a></h2>
       <span class="date">03/20/2024</span>
       <p class="excerpt">Step-by-step SNMP monitoring setup in Zabbix, including secure monitoring with SNMP v3 for network management.</p>
@@ -182,7 +197,7 @@
     </div>
 
     <div class="post-card">
-      <img src="https://holdenweber.com/Movie_Ranker.png" alt="Movie Ranker" class="post-image">
+      <img loading="lazy" decoding="async" src="Movie_Ranker.png" alt="Movie Ranker app screenshot" class="post-image">
       <h2><a href="Movie_API_Blog.html">Movie Ranker</a></h2>
       <span class="date">03/14/2024</span>
       <p class="excerpt">Discover, rank, and read AI-generated summaries of your favorite movies with a cinematic dark-themed interface.</p>
@@ -190,7 +205,7 @@
     </div>
 
     <div class="post-card">
-      <img src="https://cdn.mos.cms.futurecdn.net/4HKuBM87S3dKVkot2V2f2J-1200-80.jpg" alt="Bash Script" class="post-image">
+      <img loading="lazy" decoding="async" src="https://cdn.mos.cms.futurecdn.net/4HKuBM87S3dKVkot2V2f2J-1200-80.jpg" alt="Bash scripting" class="post-image">
       <h2><a href="Bash_Blog.html">My First Bash Script</a></h2>
       <span class="date">02/25/2024</span>
       <p class="excerpt">Create a Bash CLI tool to upload files to Azure cloud storage quickly and efficiently.</p>
@@ -198,7 +213,7 @@
     </div>
 
     <div class="post-card">
-      <img src="https://rmprepusb.com/rmprep/132/971d51dbe6ccd46ac50440342222eee4.jpg" alt="Windows Answer Files" class="post-image">
+      <img loading="lazy" decoding="async" src="https://rmprepusb.com/rmprep/132/971d51dbe6ccd46ac50440342222eee4.jpg" alt="Windows answer file" class="post-image">
       <h2><a href="AnswerFileBlog.html">Automating Windows Installation with Answer Files</a></h2>
       <span class="date">02/19/2024</span>
       <p class="excerpt">Automate Windows installations with answer files for smooth deployments and disk partitioning setups.</p>
@@ -206,7 +221,7 @@
     </div>
 
     <div class="post-card">
-      <img src="https://cdn.networklessons.com/wp-content/uploads/2016/10/enterprise-lan-two-buildings.png" alt="LAN Build" class="post-image">
+      <img loading="lazy" decoding="async" src="https://cdn.networklessons.com/wp-content/uploads/2016/10/enterprise-lan-two-buildings.png" alt="Two-building enterprise LAN diagram" class="post-image">
       <h2><a href="BuildLAN.html">Build LAN Project</a></h2>
       <span class="date">10/24/2023</span>
       <p class="excerpt">Design and implement a secure LAN for a financial department, including network architecture, switches, and racks.</p>

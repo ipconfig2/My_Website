@@ -3,46 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Engineering Network Address Translation Static, Dynamic, and PAT (CCNP LAB)</title>
+  <title>Engineering Network Address Translation Static, Dynamic, and PAT (CCNP LAB) | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Blog_Post.css">
-  <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
+  <meta name="description" content="Detailed CCNP lab covering Network Address Translation (NAT). Includes configuration and verification of Static NAT, Dynamic NAT, and NAT Overload (PAT), along with analysis of translation tables and timeout behavior. Designed to provide clear, hands-on guidance for understanding NAT in practical network environments.">
+  <link rel="canonical" href="https://holdenweber.com/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Engineering Network Address Translation Static, Dynamic, and PAT (CCNP LAB)">
+  <meta property="og:description" content="Detailed CCNP lab covering Network Address Translation (NAT). Includes configuration and verification of Static NAT, Dynamic NAT, and NAT Overload (PAT), along with analysis of translation tables and timeout behavior. Designed to provide clear, hands-on guidance for understanding NAT in practical network environments.">
+  <meta property="og:image" content="https://holdenweber.com/images/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT/diagram.png">
+  <meta property="og:url" content="https://holdenweber.com/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <span onclick="openNav()">
-    <div class="hamburger">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </span>
-<body>
-<header>
-    <h1>Engineering Network Address Translation Static, Dynamic, and PAT (CCNP LAB)</h1>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
-  <main>
+<header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>Engineering Network Address Translation Static, Dynamic, and PAT (CCNP LAB)</h1>
+    <p class="post-meta"><time datetime="2026-03-14">March 14, 2026</time> · 9 min read</p>
+  </header>
+  <main id="main-content">
     <section>
 <div id="doc" class="markdown-body container-fluid"><h2 id="Lab-Objective">Lab Objective</h2><p>In this lab we will configure the main types of NAT used in real networks:</p><ul>
 <li><strong>Static NAT</strong> – A one-to-one mapping between a private inside address and a public address.</li>
 <li><strong>Dynamic NAT</strong> – Using a pool of public addresses that internal hosts can be translated to.</li>
 <li><strong>NAT Overload (PAT)</strong> – Allowing multiple internal devices to share a single public IP using port translation.</li>
 </ul><p>Once NAT is configured, we will examine the <strong>NAT translation table</strong> to see how the router tracks active translations and how Inside Local and Inside Global addresses appear in real output.</p><p>We will also look at <strong>NAT timeout behavior</strong> to see how translations age out when sessions become inactive.</p><p>Finally, we will use common <strong>verification commands</strong> to confirm that NAT is operating correctly and to see what useful information the router provides when troubleshooting.</p><h2 id="Topology-amp-Base-Configuration">Topology &amp; Base Configuration</h2><p>All routers have a loopback address applied that matches their router name.</p><p>Example:<br>
-R1 = 1.1.1.1/32</p><p><img src="images\Engineering-Network-Address-Translation-Static-Dynamic-and-PAT\diagram.png" alt=""></p><p>Private interface IPs follow a consistent pattern: <code>x.x.x.(Router Number)</code>.<br>
+R1 = 1.1.1.1/32</p><p><img src="images/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT/diagram.png" alt=""></p><p>Private interface IPs follow a consistent pattern: <code>x.x.x.(Router Number)</code>.<br>
 For example, on subnet <code>10.0.0.0/24</code> between R2 and R8:</p><ul>
 <li>R2 → 10.0.0.2/24</li>
 <li>R8 → 10.0.0.8/24</li>
@@ -71,8 +82,8 @@ ip nat inside
 </code></pre><p>Next, create the static NAT mapping:<br>
 <code>ip nat inside source static 10.0.1.2 203.0.1.1</code></p><p>This creates the following translation:</p><p>Inside Local → Inside Global<br>
 10.0.1.2 → 203.0.1.1</p><p>Any traffic coming from the inside host <strong>10.0.1.2</strong> will have its source address translated to <strong>203.0.1.1</strong> when it exits R1.</p><p>To generate traffic and trigger the translation, a <strong>ping was sent from R2</strong>.</p><p><em>(Ping from R2 before and after translation)</em><br>
-<img src="images\Engineering-Network-Address-Translation-Static-Dynamic-and-PAT\static-nat-before-after-ping.png" alt=""></p><p>If you try the same command on R3 which does not have a static nat rule in place it will fail.</p><p><img src="images\Engineering-Network-Address-Translation-Static-Dynamic-and-PAT\static-nat-r3-fail-ping.png" alt=""></p><p>Once traffic flows through R1, the NAT table can be inspected using:</p><p><code>show ip nat translations</code></p><p><em>(NAT Translation Table)</em><br>
-<img src="images\Engineering-Network-Address-Translation-Static-Dynamic-and-PAT\static-nat-show-ip-nat-translations.png" alt=""></p><p>The output shows the static mapping between the <strong>Inside Local</strong> and <strong>Inside Global</strong> addresses,</p><h2 id="Configuring-Dynamic-NAT">Configuring Dynamic NAT</h2><p>Next we will configure <strong>Dynamic NAT</strong> on <strong>R4</strong>. Unlike Static NAT, which creates a permanent mapping, Dynamic NAT uses a <strong>pool of public addresses</strong>. When inside hosts generate traffic, the router assigns an available address from the pool and creates a temporary translation.</p><p>First, define the <strong>inside and outside NAT interfaces</strong>.</p><pre><code>enable
+<img loading="lazy" decoding="async" src="images/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT/static-nat-before-after-ping.png" alt=""></p><p>If you try the same command on R3 which does not have a static nat rule in place it will fail.</p><p><img loading="lazy" decoding="async" src="images/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT/static-nat-r3-fail-ping.png" alt=""></p><p>Once traffic flows through R1, the NAT table can be inspected using:</p><p><code>show ip nat translations</code></p><p><em>(NAT Translation Table)</em><br>
+<img loading="lazy" decoding="async" src="images/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT/static-nat-show-ip-nat-translations.png" alt=""></p><p>The output shows the static mapping between the <strong>Inside Local</strong> and <strong>Inside Global</strong> addresses,</p><h2 id="Configuring-Dynamic-NAT">Configuring Dynamic NAT</h2><p>Next we will configure <strong>Dynamic NAT</strong> on <strong>R4</strong>. Unlike Static NAT, which creates a permanent mapping, Dynamic NAT uses a <strong>pool of public addresses</strong>. When inside hosts generate traffic, the router assigns an available address from the pool and creates a temporary translation.</p><p>First, define the <strong>inside and outside NAT interfaces</strong>.</p><pre><code>enable
 conf t
 
 int range g0/0 - 1
@@ -84,7 +95,7 @@ ip nat inside
 <code>ip nat pool PUBLIC_POOL 210.0.0.0 210.0.0.255 netmask 255.255.255.0</code><br>
 Finally, tie the ACL and the pool together with the NAT rule.<br>
 <code>ip nat inside source list 10 pool PUBLIC_POOL</code></p><p>When inside hosts generate traffic, R4 will assign an available address from the <strong>PUBLIC_POOL</strong> and create a translation entry.</p><p>Traffic was generated using <strong>pings from inside routers</strong>.</p><p>These pings will <strong>not succeed</strong> in this lab because there are no return routes for the translated public addresses. However, the important part is that the router <strong>still creates the NAT translations</strong>, which can be verified with:</p><p><code>show ip nat translations</code></p><p><em>(Dynamic NAT Translation Table)</em><br>
-<img src="images\Engineering-Network-Address-Translation-Static-Dynamic-and-PAT\dynamic-nat-show-ip-nat-translations.png" alt=""></p><p>Even though the traffic does not fully complete the round trip, the router still performs the translation. In a real network where return routes exist, this traffic would work normally.</p><h2 id="Configuring-NAT-Overload-PAT">Configuring NAT Overload (PAT)</h2><p>Next we configure <strong>NAT Overload (PAT)</strong> on <strong>R10</strong>. PAT allows multiple internal hosts to share a single public IP address by translating source ports when necessary.</p><p>First, define the <strong>inside</strong> and <strong>outside</strong> NAT interfaces.</p><pre><code>enable
+<img loading="lazy" decoding="async" src="images/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT/dynamic-nat-show-ip-nat-translations.png" alt=""></p><p>Even though the traffic does not fully complete the round trip, the router still performs the translation. In a real network where return routes exist, this traffic would work normally.</p><h2 id="Configuring-NAT-Overload-PAT">Configuring NAT Overload (PAT)</h2><p>Next we configure <strong>NAT Overload (PAT)</strong> on <strong>R10</strong>. PAT allows multiple internal hosts to share a single public IP address by translating source ports when necessary.</p><p>First, define the <strong>inside</strong> and <strong>outside</strong> NAT interfaces.</p><pre><code>enable
 conf t
 
 int range g0/0 - 1
@@ -96,7 +107,7 @@ ip nat inside
 <code>access-list 10 permit 10.0.0.0 0.0.255.255</code></p><p>Now apply NAT overload using the public addresses on R10’s outside interfaces.</p><pre><code>ip nat inside source list 10 interface g0/0 overload
 ip nat inside source list 10 interface g0/1 overload
 </code></pre><p>With this configuration, inside hosts that match <strong>ACL 10</strong> will be translated using the IP address of either <strong>g0/0 or g0/1</strong>, with the router using <strong>port translation</strong> to keep each session unique.</p><p>After generating traffic from inside routers, the NAT table can be inspected with:</p><p><code>show ip nat translations</code></p><p><em>(PAT Translation Table)</em><br>
-<img src="images\Engineering-Network-Address-Translation-Static-Dynamic-and-PAT\PAT-show-ip-nat-translations.png" alt=""></p><p>You should see translation entries that include <strong>port numbers</strong>, which is how the router tracks multiple internal connections using the same public IP address.</p><h2 id="NAT-Translation-Table-Analysis">NAT Translation Table Analysis</h2><p>After generating traffic through the NAT router, we can inspect how the router is tracking translations using:</p><p><code>show ip nat translations</code></p><p>This command displays the <strong>NAT translation table</strong>, which shows how the router is mapping internal addresses to external ones.</p><p>A typical output includes the following fields:</p><ul>
+<img loading="lazy" decoding="async" src="images/Engineering-Network-Address-Translation-Static-Dynamic-and-PAT/PAT-show-ip-nat-translations.png" alt=""></p><p>You should see translation entries that include <strong>port numbers</strong>, which is how the router tracks multiple internal connections using the same public IP address.</p><h2 id="NAT-Translation-Table-Analysis">NAT Translation Table Analysis</h2><p>After generating traffic through the NAT router, we can inspect how the router is tracking translations using:</p><p><code>show ip nat translations</code></p><p>This command displays the <strong>NAT translation table</strong>, which shows how the router is mapping internal addresses to external ones.</p><p>A typical output includes the following fields:</p><ul>
 <li><strong>Inside Local</strong> – The private IP address of the internal host.</li>
 <li><strong>Inside Global</strong> – The public IP address representing that host to external networks.</li>
 <li><strong>Outside Local</strong> – The address of the external host as it appears from inside the network.</li>

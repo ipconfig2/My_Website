@@ -3,41 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automating Windows Installation with Answer Files</title>
+  <title>Automating Windows Installation with Answer Files | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Blog_Post.css">
-  <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
+  <meta name="description" content="Automate Windows installations with answer files for smooth deployments and disk partitioning setups.">
+  <link rel="canonical" href="https://holdenweber.com/AnswerFileBlog.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Automating Windows Installation with Answer Files">
+  <meta property="og:description" content="Automate Windows installations with answer files for smooth deployments and disk partitioning setups.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/AnswerFileBlog.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
- <!-- Hamburger Menu -->
-  <span onclick="openNav()">
-    <div class="hamburger" id="hamburger">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </span>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
 
-  <header>
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+  </header>
+
+  <header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
     <h1>Automating Windows Installation with Answer Files</h1>
+    <p class="post-meta"><time datetime="2024-02-19">February 19, 2024</time> · 3 min read</p>
   </header>
   
-  <main>
+  <main id="main-content">
     <section>
       <h2>Introduction to Windows Answer Files</h2>
       <p>Using answer files allows for an efficient, automated Windows installation, reducing manual steps and ensuring consistency. Here, we’ll look at two scenarios: automating a basic Windows 10 installation and a more complex imaging and cloning setup.</p>
@@ -47,7 +58,7 @@
       <h2>Scenario 1: Basic Windows 10 Installation Automation</h2>
       <p>This scenario involves creating an answer file to automate the standard installation of Windows 10 from a USB drive.</p>
       <ol>
-        <li><strong>Create the Answer File:</strong> Use <a href="https://www.windowsafg.com/win10x86_x64_uefi.html" target="_blank">Windows Answer File Generator</a> to generate your custom answer file.</li>
+        <li><strong>Create the Answer File:</strong> Use <a href="https://www.windowsafg.com/win10x86_x64_uefi.html" target="_blank" rel="noopener">Windows Answer File Generator</a> to generate your custom answer file.</li>
         <li><strong>Prepare a Bootable USB:</strong> Download the Windows 10 ISO file and burn it to a USB drive.</li>
         <li><strong>Place the Answer File on the Drive:</strong> Add the answer file to the root of the USB drive.</li>
         <li><strong>Begin Automated Installation:</strong> Boot the target PC from the USB to start the automated installation process.</li>
@@ -55,19 +66,19 @@
       <img src="images/image8.png" alt="Windows Answer File Setup" width="100%">
       <p><em>Fig 1: Using Windows Answer File Generator</em></p>
       
-      <img src="images/image11.png" alt="Windows 10 ISO Creation" width="100%">
+      <img loading="lazy" decoding="async" src="images/image11.png" alt="Windows 10 ISO Creation" width="100%">
       <p><em>Fig 2: Creating Windows 10 ISO</em></p>
 
-      <img src="images/image7.png" alt="Burning ISO to USB" width="100%">
+      <img loading="lazy" decoding="async" src="images/image7.png" alt="Burning ISO to USB" width="100%">
       <p><em>Fig 3: Burning ISO to USB Drive</em></p>
 
-      <img src="images/image3.png" alt="Adding Answer File to USB" width="100%">
+      <img loading="lazy" decoding="async" src="images/image3.png" alt="Adding Answer File to USB" width="100%">
       <p><em>Fig 4: Adding Answer File to USB Drive</em></p>
       
-      <img src="images/image9.png" alt="Automated Windows Installation" width="100%">
+      <img loading="lazy" decoding="async" src="images/image9.png" alt="Automated Windows Installation" width="100%">
       <p><em>Fig 5: Automated Windows Installation Process</em></p>
       
-      <img src="images/image1.jpg" alt="Booting Automated Windows Installation" width="100%">
+      <img loading="lazy" decoding="async" src="images/image1.jpg" alt="Booting Automated Windows Installation" width="100%">
       <p><em>Fig 6: Booting into Windows for Automated Installation</em></p>
     </section>
 
@@ -87,10 +98,10 @@
         </li>
         <li><strong>Apply the Windows Image:</strong> Use <code>Dism</code> commands to apply the Windows image.</li>
       </ol>
-      <img src="images/image2.png" alt="Mounting Windows Image" width="100%">
+      <img loading="lazy" decoding="async" src="images/image2.png" alt="Mounting Windows Image" width="100%">
       <p><em>Fig 7: Mounting the Windows Image</em></p>
 
-      <img src="images/image5.png" alt="Unmounting Windows Image" width="100%">
+      <img loading="lazy" decoding="async" src="images/image5.png" alt="Unmounting Windows Image" width="100%">
       <p><em>Fig 8: Unmounting the Windows Image</em></p>
     </section>
 
@@ -115,7 +126,7 @@
         <li><code>set id="de94bba4-06d1-4d40-a16a-bfd50179d6ac"</code></li>
         <li><code>gpt attributes=0x8000000000000001</code></li>
       </ol>
-      <img src="images/image6.jpg" alt="Partitioning Disk Setup" width="100%">
+      <img loading="lazy" decoding="async" src="images/image6.jpg" alt="Partitioning Disk Setup" width="100%">
       <p><em>Fig 9: Partitioning Disk Setup</em></p>
     </section>
 
@@ -126,10 +137,10 @@
         <li><code>Dism /apply-image /imagefile: "z:\HGW00025.wim" /index:1 /applydir:w:\</code></li>
         <li><code>sfc /scannow</code> to verify system integrity</li>
       </ul>
-      <img src="images/image10.jpg" alt="Applying the Windows Image" width="100%">
+      <img loading="lazy" decoding="async" src="images/image10.jpg" alt="Applying the Windows Image" width="100%">
       <p><em>Fig 10: Applying the Windows Image</em></p>
       
-      <img src="images/image4.jpg" alt="System Verification" width="100%">
+      <img loading="lazy" decoding="async" src="images/image4.jpg" alt="System Verification" width="100%">
       <p><em>Fig 11: System Verification with sfc /scannow</em></p>
     </section>
   </main>

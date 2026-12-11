@@ -3,41 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SQL Database Management for a Medical System</title>
-  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <title>SQL Database Management for a Medical System | Holden Weber</title>
+  <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Blog_Post.css">
-  <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
+  <meta name="description" content="Build a relational database to manage patients, physicians, visits, and payments with automation for smoother workflow.">
+  <link rel="canonical" href="https://holdenweber.com/SQL.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="SQL Database Management for a Medical System">
+  <meta property="og:description" content="Build a relational database to manage patients, physicians, visits, and payments with automation for smoother workflow.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/SQL.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <span onclick="openNav()">
-    <div class="hamburger">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </span>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
 
-  <header>
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+  </header>
+
+  <header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
     <h1>SQL Database Management for a Medical System</h1>
     <p>By Holden Weber</p>
+    <p class="post-meta"><time datetime="2024-10-11">October 11, 2024</time></p>
   </header>
   
- <main>
+ <main id="main-content">
     <section>
       <h2>Project Overview and Motivation</h2>
       <p>As part of my SQL and database management coursework, I developed a relational database system to manage essential data for a medical practice. This project provides a complete, structured approach to organizing physician, patient, visit, and payment information, ensuring both accuracy and efficiency. The purpose of this database is to facilitate daily operations in a healthcare setting, such as tracking patient visits, recording financial transactions, and maintaining physician information.</p>
@@ -51,13 +63,16 @@
 
       <h2>Unified Modeling Language (UML) Diagram</h2>
       <p>The UML diagram for this project illustrates the structure and behavior of the system, providing a blueprint for its implementation:</p>
-      <img src="SQL ERD & UML/Final Project Part I UML.png" alt="Unified Modeling Language (UML) Diagram for the Medical System" width="100%" />
+      <img loading="lazy" decoding="async" src="SQL ERD & UML/Final Project Part I UML.png" alt="Unified Modeling Language (UML) Diagram for the Medical System" width="100%" />
+    </section>
+    <section>
+      <h2>Final Project Report</h2>
+      <div class="iframe-container">
+        <iframe src="Final%20Project%20part%203.pdf" title="SQL final project report (PDF)"></iframe>
+      </div>
+      <p><a href="Final%20Project%20part%203.pdf">Open the report as a PDF</a></p>
     </section>
   </main>
-  </header>
-      <iframe src="Final Project part 3.pdf" width="100%" height="700px">
-      <p>Your browser does not support embedding PDFs. You can <a href="BuildLAN.pdf">download the PDF here</a>.</p>
-    </iframe>
   <script src="myscripts.js"></script>
   <footer>
     <p>Author: Holden Weber</p>

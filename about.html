@@ -5,29 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Me | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="about.css" />
-  <link rel="stylesheet" href="hamburger.css" />
+  <meta name="description" content="About Holden Weber: network administrator, certifications, and the projects behind this blog.">
+  <link rel="canonical" href="https://holdenweber.com/about.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="About Me | Holden Weber">
+  <meta property="og:description" content="About Holden Weber: network administrator, certifications, and the projects behind this blog.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/about.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 
 <body>
- <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Hamburger -->
-  <span onclick="openNav()">
-    <div class="hamburger">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </span>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+  </header>
 
   <!-- Main Content -->
-  <main class="container">
+  <main id="main-content" class="container">
 
     <!-- Header -->
     <header class="about-header">
@@ -80,8 +97,8 @@
     <footer class="about-footer">
       <p>Email: <a href="mailto:HoldenWeber38@gmail.com">HoldenWeber38@gmail.com</a></p>
       <p>
-        <a href="https://www.linkedin.com/in/holden-weber/" target="_blank">LinkedIn</a> |
-        <a href="https://github.com/ipconfig2" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/holden-weber/" target="_blank" rel="noopener">LinkedIn</a> |
+        <a href="https://github.com/ipconfig2" target="_blank" rel="noopener">GitHub</a>
       </p>
     </footer>
 

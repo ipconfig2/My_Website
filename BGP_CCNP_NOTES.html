@@ -3,41 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Engineering BGP From Peering to Policy</title>
+  <title>BGP Under the Hood (CCNP Notes) | Holden Weber</title>
    <link rel="icon" type="image/x-icon" href="image/favicon.ico">
-    <link rel="stylesheet" href="Blog_Post.css">
-    <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
-  </head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="Blog_Post.css">
+  <meta name="description" content="BGP is policy-driven, not performance-driven. Learn how eBGP vs iBGP, path attributes, route-maps, and communities control traffic, prevent loops, and secure your network. Scale smarter with Route Reflectors, Confederations, and modern security like MD5 and RPKI.">
+  <link rel="canonical" href="https://holdenweber.com/BGP_CCNP_NOTES.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="BGP Under the Hood (CCNP Notes)">
+  <meta property="og:description" content="BGP is policy-driven, not performance-driven. Learn how eBGP vs iBGP, path attributes, route-maps, and communities control traffic, prevent loops, and secure your network. Scale smarter with Route Reflectors, Confederations, and modern security like MD5 and RPKI.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/BGP_CCNP_NOTES.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
+</head>
   <body>
-    <div id="mySidenav" class="sidenav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="Blog.html">Blog</a>
       <a href="about.html">About Me</a>
       <a href="Holden_Weber_Resume.html">Resume</a>
-    </div>
+    </nav>
 
-    <!-- Use any element to open the sidenav -->
-    <span onclick="openNav()">
-      <div class="hamburger">
-        <div class="line"></div>
-        <div class="line"></div>
-        <div class="line"></div>
-    </div>
-    </span>
-</head>
-<body>
-<header>
-    <h1>BGP Under the Hood (CCNP ENCOR Notes)</h1>
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
-  <Main>
+<header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>BGP Under the Hood (CCNP ENCOR Notes)</h1>
+    <p class="post-meta"><time datetime="2026-02-28">February 28, 2026</time> · 22 min read</p>
+  </header>
+  <main id="main-content">
     <section>
 <div id="doc" class="markdown-body container-fluid"><p>BGP isn’t just a routing protocol it’s a policy-based system. It doesn’t automatically choose the “best” path; it chooses the path that best matches the rules you define. Because of that, small misunderstandings in BGP behavior can lead to unexpected routing decisions or broken connectivity.</p><p>This section covers the core mechanics of BGP, including eBGP vs iBGP behavior, the iBGP split-horizon rule, next-hop handling, and the BGP state process. It then breaks down how BGP selects a best path using attributes like weight, local preference, AS-path, MED, and IGP cost. Finally, it introduces route-maps, which are the primary tool for applying BGP policy by matching routes and setting attributes using prefix-lists, AS-path lists, and communities.</p><h2 id="Core-BGP-Mechanics">Core BGP Mechanics</h2><h3 id="eBGP-vs-iBGP-behavior">eBGP vs iBGP behavior</h3><p>There are many diffrences between iBGP and eBGP. Aswell as diffrent use cases that it covers.<br>
 eBGP is typically used when connecting to diffrent Automous Systems.</p><p>The default TTL of eBGP is 1 requiring a direct connection in order for a peering realonship to form by default.</p><p>Modifying the next hop to be themselves.</p><p>eBGPS loop prevention mechnicism is checking th AS_Path path attirbute to see if its own ASN is a part of it and if it is then it knows it went through the router already.</p><p>eBGPs administrative distance is 20.</p><p>iBGP operates within the same AS and requires a full mesh, confederations, or route reflector to avoid loops, perserves the next hop, and relies on the underlying IGP Routing protocol to maintain reachability.</p><p>iBGP routing loop prevention mechanism is split horizon (iBGP routers do not re-advertise routes learned from one iBGP peer to another)</p><p>iBGP administrative distance is 200.</p><h3 id="iBGP-split-horizon-rule-why-full-mesh-exists">iBGP split-horizon rule (why full mesh exists)</h3><p>A full mesh exists so every iBGP router can exchange routes directly without using route reflectors or confederations. This is needed becuase of the iBGP split-horizon rule where routes learned from one iBGP neighbor are not advertised to another iBGP neighbor. Without a full mesh (confederations or RRs), routes would stop propagating across the AS.</p><p>The split horizon rule is specifically because iBGP doesn’t modify the AS_PATH, so it can’t rely on AS_PATH loop detection like eBGP does.</p><h3 id="Next-Hop-behavior-esp-eBGP-→-iBGP">Next-Hop behavior (esp. eBGP → iBGP)</h3><p>When routes are learned via eBGP and advertised to iBGP peers, the next-hop attribute is not changed by default. This can cause internal routers to see an unreachable next hop, preventing the route from being installed. The <code>next-hop-self</code> command is commonly used to fix this.</p><h3 id="BGP-states-Idle-→-Established">BGP states (Idle → Established)</h3><p>BGP uses a state machine to bring up and maintain neighbor sessions. Routers move through these states while forming a TCP connection on port 179 and exchanging routing information.</p><ul>

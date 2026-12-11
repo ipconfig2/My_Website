@@ -1,46 +1,52 @@
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Policy Based Routing and Route Maps Under The Hood CCNP Notes</title>
+  <title>Policy-Based Routing and Route Maps Under the Hood (CCNP Notes) | Holden Weber</title>
    <link rel="icon" type="image/x-icon" href="image/favicon.ico">
-    <link rel="stylesheet" href="Blog_Post.css">
-    <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
-  </head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="Blog_Post.css">
+  <meta name="description" content="Policy-Based Routing (PBR) gives network engineers the ability to override traditional destination-based routing and steer traffic based on specific policies. In these CCNP notes, we break down how PBR works under the hood using route-maps, ACLs, and interface policies. Learn how routers evaluate packet attributes, apply policy decisions, and redirect traffic to meet business or network design requirements.">
+  <link rel="canonical" href="https://holdenweber.com/Policy-Based-Routing-and-Route-Maps-Under-The-Hood-(CCNP%20Notes).html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Policy-Based Routing and Route Maps Under the Hood (CCNP Notes)">
+  <meta property="og:description" content="Policy-Based Routing (PBR) gives network engineers the ability to override traditional destination-based routing and steer traffic based on specific policies. In these CCNP notes, we break down how PBR works under the hood using route-maps, ACLs, and interface policies. Learn how routers evaluate packet attributes, apply policy decisions, and redirect traffic to meet business or network design requirements.">
+  <meta property="og:image" content="https://holdenweber.com/images/og-default.jpg">
+  <meta property="og:url" content="https://holdenweber.com/Policy-Based-Routing-and-Route-Maps-Under-The-Hood-(CCNP%20Notes).html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
+</head>
   <body>
-    <div id="mySidenav" class="sidenav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="Blog.html">Blog</a>
       <a href="about.html">About Me</a>
       <a href="Holden_Weber_Resume.html">Resume</a>
-    </div>
+    </nav>
 
-    <!-- Use any element to open the sidenav -->
-    <span onclick="openNav()">
-      <div class="hamburger">
-        <div class="line"></div>
-        <div class="line"></div>
-        <div class="line"></div>
-    </div>
-    </span>
-</head>
-<body>
-<header>
-    <h1>Policy Based Routing and Route Maps Under The Hood CCNP Notes</h1>
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
-  <Main>
+<header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>Policy Based Routing and Route Maps Under The Hood CCNP Notes</h1>
+    <p class="post-meta"><time datetime="2026-03-07">March 7, 2026</time> · 8 min read</p>
+  </header>
+  <main id="main-content">
     <section>
 <div id="doc" class="markdown-body container-fluid"><h2 id="PBR-Purpose">PBR Purpose</h2><p>Policy-Based Routing (PBR) exists to give you control beyond normal destination-based routing. In traditional routing, a router looks only at the destination IP address, checks the routing table, and forwards the packet based on the best match. That works most of the time, but sometimes the “best” path according to the routing table is not the path you actually want traffic to take.</p><hr><h3 id="Override-Destination-Based-Routing">Override Destination-Based Routing</h3><p>PBR allows you to override destination based routing decisions. Instead of forwarding traffic strictly based on the routing table, you can define policies that change how specific traffic is handled. If traffic matches certain criteria, the router can forward it differently than what the routing table would normally dictate.</p><p>Routing protocols focus on metrics and reachability.<br>
 PBR focuses on business intent.</p><hr><h3 id="Policy-Decision-Based-on-Packet-Attributes">Policy Decision Based on Packet Attributes</h3><p>With PBR, forwarding decisions can be based on packet attributes such as:</p><ul>

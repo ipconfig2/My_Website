@@ -1,153 +1,132 @@
-/* =====================
-   GLOBAL RESET & TEXT
-===================== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* =========================================================
+   Resume.css — resume page (needs base.css first)
+   Laid out like a printed one-page resume.
+========================================================= */
+
+.container {
+  max-width: 820px;
+  margin: clamp(24px, 5vw, 48px) auto 56px;
+  padding: clamp(28px, 6vw, 56px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
-body {
-  font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #222222;            
-  background-color: #f9f9f9; 
-  padding: 20px;
-}
-
-/* =====================
-   HEADINGS
-===================== */
-h1 {
-  font-size: 32px;
+/* ---------- Name and contact ---------- */
+.container > header h1 {
+  font-size: clamp(1.9rem, 4.6vw, 2.5rem);
   font-weight: 700;
-  color: #1a73e8; 
-  margin-bottom: 10px;
-  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.container > header p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.container > header a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.container > hr {
+  height: 2px;
+  margin: 24px 0 4px;
+  border: 0;
+  background: var(--ink);
+}
+
+/* ---------- Sections ---------- */
+section {
+  margin-top: 28px;
 }
 
 h2 {
-  font-size: 22px;
-  font-weight: 600;
-  color: #1565c0;
-  border-bottom: 2px solid #1565c0;
+  margin-bottom: 14px;
   padding-bottom: 6px;
-  margin: 25px 0 15px;
-}
-
-h3 {
-  font-size: 18px;
-  font-weight: 500;
-  color: #555555;
-  margin-bottom: 8px;
-}
-
-/* =====================
-   PARAGRAPHS & LISTS
-===================== */
-p, li {
-  font-family: inherit;
-  color: #333333; 
-}
-
-ul {
-  list-style-type: disc;
-  padding-left: 20px;
-}
-
-ul li {
-  margin-bottom: 10px;
-  line-height: 1.5;
-}
-
-/* =====================
-   CONTAINER / CARD
-===================== */
-.container {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 35px;
-  background-color: #ffffff; 
-  border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-}
-
-/* =====================
-   SECTIONS
-===================== */
-section {
-  margin-bottom: 30px;
-}
-
-section ul li strong {
-  color: #1a73e8; 
-}
-
-section ul li em {
-  color: #777777;
-}
-
-/* =====================
-   LINKS
-===================== */
-a {
-  color: #1a73e8;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-a:hover {
-  color: #1565c0;
-  text-decoration: underline;
-}
-
-/* =====================
-   BUTTONS
-===================== */
-#downloadButton {
-  padding: 14px 28px;
-  font-size: 16px;
-  font-family: inherit;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
   font-weight: 600;
-  background-color: #1a73e8; 
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  display: block;
-  margin: 25px auto 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+section ul {
+  list-style: none;
+}
+
+section li {
+  line-height: 1.7;
+}
+
+section li + li {
+  margin-top: 18px;
+}
+
+section li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+section li em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ---------- Download button ---------- */
+#downloadButton {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 #downloadButton:hover {
-  background-color: #1565c0;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
 }
 
-/* =====================
-   RESPONSIVE
-===================== */
-@media screen and (max-width: 768px) {
+@media (max-width: 600px) {
+  .container {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+/* ---------- Print: clean one-column resume ---------- */
+@media print {
   body {
-    padding: 15px;
+    background: #ffffff;
+  }
+
+  .site-bar,
+  .skip-link,
+  #downloadButton {
+    display: none !important;
   }
 
   .container {
-    padding: 25px;
-  }
-
-  h1 {
-    font-size: 28px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   h2 {
-    font-size: 20px;
-  }
-
-  h3 {
-    font-size: 16px;
+    color: #000000;
   }
 }

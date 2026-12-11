@@ -1,288 +1,322 @@
-@import url('hamburger.css');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+/* =========================================================
+   Blog_Post.css — post pages (needs base.css first)
+   A plain reading column, like a notebook.
+========================================================= */
 
-/* =====================
-   CSS Variables & Base
-===================== */
-:root {
-  --bg-color: #f9f9f9;
-  --card-bg: #ffffff;
-  --card-alt-bg: #f2f2f2;
-  --primary-accent: #1a73e8;
-  --secondary-accent: #1565c0;
-  --light-accent: #4285f4;
-  --text-color: #1c1c1c;      
-  --muted-text: #555555;
-  --link-color: #1a73e8;
-  --link-hover: #4285f4;
-  --blockquote-bg: #f5f5f5;
-  --border-color: #e0e0e0;
-  --shadow-color: rgba(0, 0, 0, 0.12);
+/* ---------- Title area ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
-/* =====================
-   Reset & Base Styles
-===================== */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+.back-link:hover {
+  color: var(--accent);
 }
 
-body {
-  font-family: 'Georgia', serif;
-  font-size: 18px;
-  line-height: 1.9;            /* more breathing room */
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  padding: 20px;
-  transition: background 0.3s ease, color 0.3s ease;
+.page-header .post-meta {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
-a {
-  color: var(--link-color);
-  text-decoration: none;
-  transition: color 0.3s ease, border-color 0.3s ease;
+.page-header::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: 28px;
+  background: var(--line);
 }
 
-a:hover, a:focus {
-  color: var(--link-hover);
-  border-color: var(--link-hover);
-  outline: none;
-}
-
-a:focus {
-  outline-offset: 3px;
-}
-
-/* =====================
-   Header
-===================== */
-header {
-  background-color: #ffffff;
-  color: var(--text-color);
-  padding: 25px 20px;
-  text-align: center;
-  box-shadow: 0 6px 18px var(--shadow-color);
-  border-radius: 10px;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 2.6rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: var(--primary-accent);
-  font-family: 'Montserrat', sans-serif;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.05);
-}
-
-/* =====================
-   Main Content
-===================== */
+/* ---------- Article ---------- */
 main {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 45px 40px;
-  background: var(--card-bg);
-  border-radius: 16px;
-  box-shadow: 0 10px 25px var(--shadow-color);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px var(--gutter) 56px;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
 }
 
-section {
-  background-color: var(--card-bg);
-  padding: 35px;
-  border-radius: 14px;
-  margin-bottom: 35px;
-  box-shadow: 0 6px 20px var(--shadow-color);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+section + section {
+  margin-top: 2.25rem;
 }
 
-section:nth-child(even) {
-  background-color: var(--card-alt-bg);
+main > :first-child > :first-child,
+main > :first-child > .markdown-body > :first-child {
+  margin-top: 0;
 }
 
-section:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px var(--shadow-color);
-}
-
-/* =====================
-   Headings
-===================== */
-h2, h3 {
-  color: var(--primary-accent);
-  margin: 30px 0 18px;
-  font-size: 1.85rem;
-  line-height: 1.35;
-  font-family: 'Montserrat', sans-serif;
+/* ---------- Headings ---------- */
+main h1,
+main h2,
+main h3,
+main h4 {
+  color: var(--ink);
   font-weight: 700;
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--bar-h) + 16px);
 }
 
-p {
-  margin-bottom: 20px;
-  color: var(--text-color);
-  font-size: 1.15rem;
+main h1 {
+  margin: 2.6rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.55rem, 3.2vw, 1.85rem);
+  letter-spacing: -0.01em;
+}
+
+main h2 {
+  margin: 2.2rem 0 0.85rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.5rem);
+}
+
+/* markdown-style "##" in front of section headings (not read aloud) */
+main h2::before {
+  content: '## ';
+  content: '## ' / '';
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+main h3 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: 1.175rem;
+}
+
+main h4 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+/* ---------- Text ---------- */
+main p {
+  margin: 0 0 1.1em;
+}
+
+main strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+main p a,
+main li a,
+main td a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 mark {
-  background-color: #e8f0fe;
-  color: var(--primary-accent);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: 500;
+  padding: 0 0.25em;
+  background: #fff0b3;
+  color: inherit;
 }
 
-/* =====================
-   Lists
-===================== */
-ul {
-  margin-bottom: 22px;
-  padding-left: 25px;
+hr {
+  height: 1px;
+  margin: 2.2rem 0;
+  border: 0;
+  background: var(--line);
 }
 
-li {
-  margin-bottom: 12px;
-  line-height: 1.8;
+/* ---------- Lists ---------- */
+main ul,
+main ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.5em;
 }
 
-li::before {
-  content: '•';
-  color: var(--secondary-accent);
-  display: inline-block;
-  width: 1em;
-  margin-left: -1em;
+main li {
+  margin: 0.35em 0;
+  padding-left: 0.2em;
 }
 
-/* =====================
-   Blockquotes
-===================== */
+main li::marker {
+  color: var(--muted);
+}
+
+main ol > li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+main li > ul,
+main li > ol {
+  margin: 0.35em 0 0.5em;
+}
+
+/* ---------- Quotes ---------- */
 blockquote {
-  border-left: 4px solid var(--primary-accent);
-  padding-left: 20px;
-  color: var(--muted-text);
-  font-style: italic;
-  margin: 22px 0;
-  background-color: var(--blockquote-bg);
-  border-radius: 6px;
-  line-height: 1.8;
-  box-shadow: inset 0 1px 4px rgba(0,0,0,0.06);
+  margin: 1.4em 0;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
 }
 
-/* =====================
-   Images
-===================== */
-img {
-  max-width: 100%;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  margin: 22px 0;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Images ---------- */
+main img {
   display: block;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 100%;
+  margin: 1.5em auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
 }
 
-img:hover {
-  transform: scale(1.03);
-  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+/* "Image courtesy of …" lines written right under a screenshot */
+main img + br + em {
+  display: block;
+  margin-top: -0.8em;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
-/* =====================
-   Code & Preformatted Text
-===================== */
-pre, code {
-  background-color: #f5f5f5;
-  color: #222222;
-  padding: 6px 8px;
-  border-radius: 6px;
-  font-family: 'Courier New', monospace;
-  overflow-x: auto;
+/* ---------- Code ---------- */
+code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: #b4233c;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
 }
 
 pre {
-  padding: 20px;
+  margin: 1.3em 0 1.5em;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--term);
+  color: #d7dde3;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  tab-size: 4;
 }
 
-/* =====================
-   Iframe / PDF Container
-===================== */
-.iframe-container {
+pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+/* syntax colors used by the highlighted snippets */
+.hljs-keyword,
+.hljs-builtin-name { color: #ff9e64; }
+.hljs-built_in,
+.hljs-type { color: #7dcfff; }
+.hljs-number { color: #e0af68; }
+.hljs-string { color: #9ece6a; }
+.hljs-comment { color: #7a8591; font-style: italic; }
+
+/* ---------- Tables ---------- */
+main table {
   width: 100%;
-  max-width: 900px;
-  margin: 28px auto 40px;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+main th,
+main td {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+
+main th {
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+}
+
+main td {
+  background: var(--surface);
+}
+
+/* ---------- Embedded PDFs ---------- */
+.iframe-container {
   height: 80vh;
-  position: relative;
-  display: block;
+  min-height: 420px;
+  margin: 0 0 1em;
 }
 
 .iframe-container iframe {
+  display: block;
   width: 100%;
   height: 100%;
-  min-height: 600px;
-  border: 2px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: 0 8px 20px var(--shadow-color);
-  display: block;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
 }
 
-.iframe-container iframe:hover {
-  transform: scale(1.02);
-  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+/* ---------- Author footer ---------- */
+body > footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px var(--gutter) 48px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
-/* =====================
-   Buttons / Links
-===================== */
-.button {
-  display: inline-block;
-  padding: 14px 28px;
-  background-color: var(--primary-accent);
-  color: #fff;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: background 0.3s ease, transform 0.2s ease;
+body > footer p {
+  margin: 0;
 }
 
-.button:hover {
-  background-color: var(--secondary-accent);
-  transform: translateY(-2px);
-}
-
-/* =====================
-   Footer
-===================== */
-footer {
-  text-align: center;
-  margin-top: 50px;
-  padding: 25px;
-  color: #666666;
-  font-size: 0.95rem;
-}
-
-/* =====================
-   Utility Classes
-===================== */
-.text-center {
-  text-align: center;
-}
-
-/* =====================
-   Responsive Adjustments
-===================== */
-@media screen and (max-width: 600px) {
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
   main {
-    padding: 25px;
-    margin: 20px;
+    font-size: 1rem;
   }
-  header h1 {
-    font-size: 2.2rem;
+
+  pre {
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    border-radius: 0;
+    font-size: 0.8125rem;
   }
+
   .iframe-container {
-    height: 60vh;
+    height: 65vh;
   }
-  section {
-    padding: 22px;
+
+  /* wide tables scroll sideways instead of squeezing */
+  main table {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .site-bar,
+  .skip-link,
+  .back-link {
+    display: none !important;
+  }
+
+  pre {
+    white-space: pre-wrap;
   }
 }

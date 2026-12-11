@@ -3,39 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPsec at Scale: Hub-and-Spoke Design for NATed Sites</title>
+  <title>IPsec at Scale: Hub-and-Spoke Design for NATed Sites | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Blog_Post.css">
-  <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
+  <meta name="description" content="Step-by-step guide to building a hub-and-spoke IPsec VPN using pfSense, OPNsense, and a StrongSwan hub to securely connect NATed and dynamically addressed networks.">
+  <link rel="canonical" href="https://holdenweber.com/IPSec_Hub.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="IPsec at Scale: Hub-and-Spoke Design for NATed Sites">
+  <meta property="og:description" content="Step-by-step guide to building a hub-and-spoke IPsec VPN using pfSense, OPNsense, and a StrongSwan hub to securely connect NATed and dynamically addressed networks.">
+  <meta property="og:image" content="https://holdenweber.com/images/IPsec%20at%20Scale_Hub_and_Spoke_Design_for_NATed_Sites/Diagram.png">
+  <meta property="og:url" content="https://holdenweber.com/IPSec_Hub.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <span onclick="openNav()">
-    <div class="hamburger">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </span>
-<body>
-<header>
-    <h1>IPsec at Scale: Hub-and-Spoke Design for NATed Sites</h1>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
-  <main>
+<header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>IPsec at Scale: Hub-and-Spoke Design for NATed Sites</h1>
+    <p class="post-meta"><time datetime="2026-02-06">February 6, 2026</time> · 11 min read</p>
+  </header>
+  <main id="main-content">
     <section>
        
         <h2>The Problem</h2>
@@ -106,7 +117,7 @@
         <p>
         This setup lets us treat separate networks like one larger environment while working around NAT, changing public IPs, and the limitations of consumer networking gear.
         </p>
-        <img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/Diagram.png" alt="Diagram" width="100%">
+        <img src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/Diagram.png" alt="Diagram" width="100%">
         <p><em>Fig 1: logical-network-diagram-example</em></p>
     </section>
     <section>
@@ -315,21 +326,21 @@ Navigate to VPN &gt; IPsec &gt; Connections.<br>
 Click the “+” button to add a new connection.<br>
 Configure Phase 1 (The Connection)
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn1.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn1.png" alt="Diagram" width="100%">
         <p><em>Fig 2: OPNsense IPsec Connection Configuration</em></p>
 <p><strong>Configuring Local and Remote Authentication:</strong></p>
 <p>
 Navigate to VPN &gt; IPsec &gt; Pre-Shared Keys and create a new key<br>
 Fill in the following:
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn2.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn2.png" alt="Diagram" width="100%">
         <p><em>Fig 3: OPNsense Pre-Shared Key Configuration</em></p>
 <p>
 Now go back to VPN &gt; IPsec &gt; Connections and edit your connection.<br>
 Scroll down to Local Authentication and click the “+” button.<br>
 Fill in the information but make sure your Id is the local identifier of your pre-shared key.
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn3.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn3.png" alt="Diagram" width="100%">
         <p><em>Fig 4: OPNsense IPsec Local Authentication Configuration</em></p>
 <p>
 Do the same thing but for the remote authentication. Set the id to the public IP of the VPS.
@@ -339,7 +350,7 @@ Do the same thing but for the remote authentication. Set the id to the public IP
 <p>
 Click the “+” button under Children and configure it. This is Phase 2 of the connection. You will need one child per homelab network and one for the VPS connection.
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn4.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn4.png" alt="Diagram" width="100%">
         <p><em>Fig 5: OPNsense Child SA Configuration</em></p>
 <p>
 Make your local IP your LAN address.<br>
@@ -351,7 +362,7 @@ Make your remote IP the VPS dummy address.
 Navigate to VPN &gt; IPsec &gt; Status Overview<br>
 You should see all of your remote network connections under Phase 2 with Phase 1 being connected to the public IP of the VPS.
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn5.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/opn5.png" alt="Diagram" width="100%">
         <p><em>Fig 6: OPNsense IPsec Status Overview</em></p>
 </section>
 <section>
@@ -364,7 +375,7 @@ Go to VPN &gt; IPsec in your firewall interface.
 <p>
 Click + P1 to add a new IKE Phase 1 connection.
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/pf1.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/pf1.png" alt="Diagram" width="100%">
         <p><em>Fig 7: pfSense IPsec Phase 1 Configuration</em></p>
 <p>
 <strong>Key Exchange:</strong> Select IKEv2.
@@ -385,7 +396,7 @@ Click + P1 to add a new IKE Phase 1 connection.
 <p>
 <strong>Encryption:</strong> Match the encryption algorithm used on the hub.
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/pf2.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/pf2.png" alt="Diagram" width="100%">
         <p><em>Fig 8: pfSense IPsec Phase 2 Configuration</em></p>
 <p>
 <strong>Child SA Start Action:</strong> Set to Start – this lets the pfSense router initiate the tunnel, bypassing NAT limitations.
@@ -402,7 +413,7 @@ Click + P1 to add a new IKE Phase 1 connection.
 <p>
 Save the Phase 1 settings, then add a Child SA (IKE Phase 2).
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/pf3.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/pf3.png" alt="Diagram" width="100%">
         <p><em>Fig 9: pfSense Child SA Configuration</em></p>
 <p>
 <strong>Mode:</strong> Set to Tunnel IPv4.
@@ -423,7 +434,7 @@ Save the Phase 1 settings, then add a Child SA (IKE Phase 2).
 <p>
 Save the Phase 2 (Child SA) settings to apply the configuration.
 </p>
-<img src="/images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/pf4.png" alt="Diagram" width="100%">
+<img loading="lazy" decoding="async" src="images/IPsec at Scale_Hub_and_Spoke_Design_for_NATed_Sites/pf4.png" alt="Diagram" width="100%">
         <p><em>Fig 10: pfSense Child SA Configuration</em></p>
 </section>
 

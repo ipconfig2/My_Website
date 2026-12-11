@@ -1,169 +1,143 @@
-/* =====================
-   GLOBAL RESET & TEXT
-===================== */
+/* =========================================================
+   about.css — About Me (needs base.css first)
+========================================================= */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #222222;          
-  background-color: #f9f9f9;
-  padding: 20px;
-}
-
-/* =====================
-   CONTAINER / CARD
-===================== */
 .container {
-  max-width: 850px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-areas:
+    "header header"
+    "photo  text"
+    "footer footer";
+  column-gap: 48px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 40px;
-  background-color: #ffffff; 
-  border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.08); 
+  padding: clamp(36px, 7vw, 64px) var(--gutter) 56px;
 }
 
-/* =====================
-   HEADER
-===================== */
+/* ---------- Title ---------- */
 .about-header {
-  text-align: center;
-  margin-bottom: 30px;
+  grid-area: header;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .about-header h1 {
-  font-size: 36px;
-  color: #1a73e8;
-  margin-bottom: 8px;
+  font-size: clamp(1.9rem, 4.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
 .subtitle {
-  font-size: 18px;
-  color: #555555; 
-  font-weight: 500;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
-/* =====================
-   PROFILE IMAGE
-===================== */
+/* ---------- Photo ---------- */
 .author-pic {
-  text-align: center;
-  margin: 35px 0;
-  overflow: hidden;
+  grid-area: photo;
+  align-self: start;
   width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  border: 4px solid #1a73e8;
-  margin-left: auto;
-  margin-right: auto;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
 }
 
 .author-pic img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.1);
-  transition: transform 0.3s ease;
-  border-radius: 50%;
 }
 
-.author-pic img:hover {
-  transform: scale(1.15);
+/* ---------- Text ---------- */
+.about-text {
+  grid-area: text;
 }
 
-/* Responsive adjustment */
-@media screen and (max-width: 768px) {
-  .author-pic {
-    width: 160px;
-    height: 160px;
-  }
-
-  .author-pic img {
-    transform: scale(1.1);
-  }
-}
-
-/* =====================
-   ABOUT TEXT
-===================== */
 .about-text p {
-  margin-bottom: 20px;
-  font-size: 16px;
-  color: #333333;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.about-text strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .quick-facts {
-  list-style: disc;
-  padding-left: 20px;
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
 }
 
 .quick-facts li {
-  margin-bottom: 10px;
-  line-height: 1.5;
-  color: #333333;
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.55;
 }
 
-/* =====================
-   BUTTONS
-===================== */
+.quick-facts li + li {
+  margin-top: 10px;
+}
+
+.quick-facts li::before {
+  content: '>';
+  content: '>' / '';
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .coffee-btn {
-  text-align: center;
-  margin-top: 30px;
+  margin-top: 24px;
 }
 
-/* =====================
-   LINKS
-===================== */
-a {
-  color: #1a73e8;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-a:hover {
-  color: #1565c0; 
-  text-decoration: underline;
-}
-
-/* =====================
-   FOOTER
-===================== */
+/* ---------- Contact ---------- */
 .about-footer {
+  grid-area: footer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
   margin-top: 40px;
-  text-align: center;
-  font-size: 14px;
-  color: #555555;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
-.about-footer a {
-  color: #1a73e8;
+.about-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* =====================
-   RESPONSIVE
-===================== */
-@media screen and (max-width: 768px) {
+/* ---------- Small screens: stack ---------- */
+@media (max-width: 700px) {
   .container {
-    padding: 25px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "photo"
+      "text"
+      "footer";
   }
 
-  .about-header h1 {
-    font-size: 28px;
-  }
-
-  .subtitle {
-    font-size: 16px;
-  }
-
-  .author-pic img {
-    width: 120px;
-    height: 120px;
+  .author-pic {
+    width: 160px;
+    margin-bottom: 24px;
   }
 }

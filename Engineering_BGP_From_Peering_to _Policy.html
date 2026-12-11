@@ -3,44 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Engineering BGP From Peering to Policy</title>
+  <title>Engineering BGP From Peering to Policy | Holden Weber</title>
    <link rel="icon" type="image/x-icon" href="image/favicon.ico">
-    <link rel="stylesheet" href="Blog_Post.css">
-    <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
-  </head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="Blog_Post.css">
+  <meta name="description" content="In this BGP lab, eBGP and iBGP sessions use loopbacks with OSPF redistribution, route reflectors or confederations solve iBGP scaling, path selection is controlled via weight, local preference, AS-path, and MED, and security is enforced with filtering, communities, TTL security, and peer authentication for stable, predictable routing.">
+  <link rel="canonical" href="https://holdenweber.com/Engineering_BGP_From_Peering_to%20_Policy.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Engineering BGP From Peering to Policy">
+  <meta property="og:description" content="In this BGP lab, eBGP and iBGP sessions use loopbacks with OSPF redistribution, route reflectors or confederations solve iBGP scaling, path selection is controlled via weight, local preference, AS-path, and MED, and security is enforced with filtering, communities, TTL security, and peer authentication for stable, predictable routing.">
+  <meta property="og:image" content="https://holdenweber.com/images/Engineering_BGP_From_Peering_to_Policy/Diagram.png">
+  <meta property="og:url" content="https://holdenweber.com/Engineering_BGP_From_Peering_to%20_Policy.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
+</head>
   <body>
-    <div id="mySidenav" class="sidenav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="Blog.html">Blog</a>
       <a href="about.html">About Me</a>
       <a href="Holden_Weber_Resume.html">Resume</a>
-    </div>
+    </nav>
 
-    <!-- Use any element to open the sidenav -->
-    <span onclick="openNav()">
-      <div class="hamburger">
-        <div class="line"></div>
-        <div class="line"></div>
-        <div class="line"></div>
-    </div>
-    </span>
-</head>
-<body>
-<header>
-    <h1>Engineering BGP From Peering to Policy</h1>
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
-  <Main>
+<header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>Engineering BGP From Peering to Policy</h1>
+    <p class="post-meta"><time datetime="2026-02-28">February 28, 2026</time> · 28 min read</p>
+  </header>
+  <main id="main-content">
     <section>
 <div id="doc" class="markdown-body container-fluid"><h2 id="Topology">Topology</h2><p>All routers have a loopback address applied that matches their router name.<br>
-For Example R1 = 1.1.1.1/32</p><p>Interface IPs follow a consistent pattern: x.x.x.(Router Number). For example, on subnet 10.0.0.0/24 between R2 and R8, R2 uses 10.0.0.2/24 and R8 uses 10.0.0.8/24.</p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\Diagram.png" alt=""></p><p>All Subnets and IGP Routing has been pre-configured.
+For Example R1 = 1.1.1.1/32</p><p>Interface IPs follow a consistent pattern: x.x.x.(Router Number). For example, on subnet 10.0.0.0/24 between R2 and R8, R2 uses 10.0.0.2/24 and R8 uses 10.0.0.8/24.</p><p><img src="images/Engineering_BGP_From_Peering_to_Policy/Diagram.png" alt=""></p><p>All Subnets and IGP Routing has been pre-configured.
   </section>
   <section>
 </p><h1 id="BGP-Foundations">BGP Foundations</h1><h2 id="eBGP-Basic-Setup">eBGP Basic Setup</h2><p>This is a simple eBGP setup using loopback-to-loopback peering, which is common in real networks for stability. By peering over loopbacks instead of physical interfaces, the BGP session stays up even if a single link or interface goes down, as long as there is still a valid path between the routers. Because eBGP neighbors are not directly connected when using loopbacks, a few extra steps are required.</p><h3 id="Key-Requirements">Key Requirements</h3><ul>
@@ -71,7 +80,7 @@ router bgp 1
 <li><strong>remote-as</strong> – Defines the eBGP relationship</li>
 <li><strong>update-source loopback</strong> – Ensures BGP sources from the loopback address</li>
 <li><strong>ebgp-multihop</strong> – Required because the neighbor is not directly connected</li>
-</ul><p><img src="images\Engineering_BGP_From_Peering_to_Policy\eBGP_Basics_R2_Show_ip_BGP_neighbors.png" alt=""></p><ul>
+</ul><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/eBGP_Basics_R2_Show_ip_BGP_neighbors.png" alt=""></p><ul>
 <li><strong>Session is Established</strong> – The eBGP connection is up and stable</li>
 <li><strong>Different AS numbers</strong> – Confirms this is an eBGP relationship</li>
 <li><strong>Loopback neighbor address</strong> – Shows the session is built using loopbacks, not physical links</li>
@@ -95,13 +104,13 @@ conf t
 router bgp 1  
  neighbor 3.3.3.3 remote-as 1  
  neighbor 3.3.3.3 update-source loopback 0  
-</code></pre><hr><h3 id="Verification">Verification</h3><p>Below is the output of the <code>show ip bgp neighbors</code> command after successfully establishing an iBGP session. This confirms the neighbors are in an <strong>Established</strong> state and are communicating using loopback addresses.</p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\IBGP_Basic_show_ip_bgp_neighbors.png" alt=""></p><p>When looking at the <code>show ip bgp neighbors</code> output, here’s what stands out in an iBGP session:</p><ul>
+</code></pre><hr><h3 id="Verification">Verification</h3><p>Below is the output of the <code>show ip bgp neighbors</code> command after successfully establishing an iBGP session. This confirms the neighbors are in an <strong>Established</strong> state and are communicating using loopback addresses.</p><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/IBGP_Basic_show_ip_bgp_neighbors.png" alt=""></p><p>When looking at the <code>show ip bgp neighbors</code> output, here’s what stands out in an iBGP session:</p><ul>
 <li><strong>Remote AS matches the local AS</strong> – This confirms it is an internal BGP session.</li>
 <li><strong>Internal link</strong> – The neighbor will be identified as an internal neighbor instead of external.</li>
 </ul><p>When you have lots of BGP neighbors, <code>show ip bgp neighbors</code> can be a mess.<br>
-Use this to see just the neighbors and their states:</p><p><code>show ip bgp neighbors | include (Neighbor is)|(State =)</code></p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\show_ip_bgp_neighbors_include_command.png" alt=""></p><p>Quickly shows which peers are up without scrolling through everything.</p><h3 id="Advertising-Networks-in-BGP">Advertising Networks in BGP</h3><p>When running BGP, you don’t always want to advertise every route in your table. Cisco (and most vendors) let you <strong>specify exactly what networks to advertise</strong> using the <code>network</code> command:</p><p><code>network [network] mask [subnet]</code></p><p>This ensures only the routes you want are sent to your neighbors.</p><p>In this setup, we’ll keep things simple by <strong>redistributing our OSPF routes into BGP</strong>. This way, all the networks your router learns through OSPF, including connected networks and loopbacks, are automatically advertised to your BGP neighbors.</p><p>Example:</p><pre><code>router bgp 1
+Use this to see just the neighbors and their states:</p><p><code>show ip bgp neighbors | include (Neighbor is)|(State =)</code></p><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/show_ip_bgp_neighbors_include_command.png" alt=""></p><p>Quickly shows which peers are up without scrolling through everything.</p><h3 id="Advertising-Networks-in-BGP">Advertising Networks in BGP</h3><p>When running BGP, you don’t always want to advertise every route in your table. Cisco (and most vendors) let you <strong>specify exactly what networks to advertise</strong> using the <code>network</code> command:</p><p><code>network [network] mask [subnet]</code></p><p>This ensures only the routes you want are sent to your neighbors.</p><p>In this setup, we’ll keep things simple by <strong>redistributing our OSPF routes into BGP</strong>. This way, all the networks your router learns through OSPF, including connected networks and loopbacks, are automatically advertised to your BGP neighbors.</p><p>Example:</p><pre><code>router bgp 1
   redistribute ospf 1
-</code></pre><p>Once your BGP sessions are configured, you’ll want to quickly see <strong>which neighbors are up</strong> without scrolling through pages of configuration. The go-to command is:</p><p><code>show ip bgp summary</code></p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\sh_ip_bgp_sum.png" alt=""></p><p>This shows:</p><ul>
+</code></pre><p>Once your BGP sessions are configured, you’ll want to quickly see <strong>which neighbors are up</strong> without scrolling through pages of configuration. The go-to command is:</p><p><code>show ip bgp summary</code></p><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/sh_ip_bgp_sum.png" alt=""></p><p>This shows:</p><ul>
 <li>Neighbor IP addresses</li>
 <li>AS numbers</li>
 <li>BGP version</li>
@@ -110,7 +119,7 @@ Use this to see just the neighbors and their states:</p><p><code>show ip bgp nei
 </ul><p>It’s a fast way to check the health of your BGP peerings and see if your advertised networks are actually being shared.</p>
 </section>
 <section>
-<h3 id="Next-Hop-Behavior-from-eBGP-to-iBGP-and-the-Need-for-Next-Hop-Self">Next-Hop Behavior from eBGP to iBGP and the Need for Next-Hop-Self</h3><p>After setting up your <strong>basic eBGP and iBGP peerings</strong>, and telling the eBGP routers what networks you want to advertise, you might notice something frustrating: routes learned via BGP <strong>aren’t showing up in the routing table</strong> on some routers. This is a common gotcha, and the culprit is <strong>next-hop behavior between eBGP and iBGP</strong>.</p><p>Topology:</p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\Diagram.png" alt=""></p><p>When a router learns a route from an external BGP neighbor, it keeps the external neighbor as the next-hop.</p><p>When that route is passed along to internal BGP peers, the router does not automatically change the next-hop.</p><p>So your internal routers receive the route, but they may not actually know how to reach that external next-hop address.</p><p>If the next hop isn’t reachable, the route will <strong>not install into the routing table</strong>.</p><p>The solution is to use <strong><code>next-hop-self</code></strong> on the iBGP session. This forces the router to replace the next hop with its <strong>own IP address</strong>, ensuring the route can install correctly in downstream iBGP routers:</p><ul>
+<h3 id="Next-Hop-Behavior-from-eBGP-to-iBGP-and-the-Need-for-Next-Hop-Self">Next-Hop Behavior from eBGP to iBGP and the Need for Next-Hop-Self</h3><p>After setting up your <strong>basic eBGP and iBGP peerings</strong>, and telling the eBGP routers what networks you want to advertise, you might notice something frustrating: routes learned via BGP <strong>aren’t showing up in the routing table</strong> on some routers. This is a common gotcha, and the culprit is <strong>next-hop behavior between eBGP and iBGP</strong>.</p><p>Topology:</p><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/Diagram.png" alt=""></p><p>When a router learns a route from an external BGP neighbor, it keeps the external neighbor as the next-hop.</p><p>When that route is passed along to internal BGP peers, the router does not automatically change the next-hop.</p><p>So your internal routers receive the route, but they may not actually know how to reach that external next-hop address.</p><p>If the next hop isn’t reachable, the route will <strong>not install into the routing table</strong>.</p><p>The solution is to use <strong><code>next-hop-self</code></strong> on the iBGP session. This forces the router to replace the next hop with its <strong>own IP address</strong>, ensuring the route can install correctly in downstream iBGP routers:</p><ul>
 <li><strong>Without <code>next-hop-self</code></strong>: downstream routers may see routes that are <strong>unreachable</strong>, causing missing entries.</li>
 <li><strong>With <code>next-hop-self</code></strong>: all iBGP peers can reach the advertised next hop, and routes show up correctly.</li>
 </ul><p>Example:</p><pre><code>router bgp 1
@@ -147,7 +156,7 @@ This issue is known as the <strong>iBGP split-horizon rule</strong>.</p><p>Route
 <h2 id="The-Solution-Scaling-iBGP">The Solution: Scaling iBGP</h2><p>To address this scaling problem, two mechanisms were introduced:</p><ul>
 <li><strong>Route Reflectors</strong></li>
 <li><strong>Confederations</strong></li>
-</ul><p>These mechanisms allow routes to propagate throughout the AS <strong>without requiring every router to peer with every other router</strong>, eliminating the need for a full mesh while preserving proper route distribution.</p><h3 id="iBGP-Router-Reflector">iBGP Router Reflector</h3><p>For the configuration of the iBGP Route Reflector, we’ll focus on the <strong>top section of AS4</strong> in the diagram.</p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\RR_AS4_Top_section.png" alt=""></p><h3 id="How-Route-Reflection-Works">How Route Reflection Works</h3><p>Normally:</p><blockquote>
+</ul><p>These mechanisms allow routes to propagate throughout the AS <strong>without requiring every router to peer with every other router</strong>, eliminating the need for a full mesh while preserving proper route distribution.</p><h3 id="iBGP-Router-Reflector">iBGP Router Reflector</h3><p>For the configuration of the iBGP Route Reflector, we’ll focus on the <strong>top section of AS4</strong> in the diagram.</p><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/RR_AS4_Top_section.png" alt=""></p><h3 id="How-Route-Reflection-Works">How Route Reflection Works</h3><p>Normally:</p><blockquote>
 <p>iBGP routes learned from one iBGP neighbor are NOT advertised to another iBGP neighbor.</p>
 </blockquote><p>With a Route Reflector:</p><blockquote>
 <p>The RR is allowed to advertise iBGP-learned routes to its clients.</p>
@@ -182,7 +191,7 @@ neighbor 10.10.10.10 route-reflector-client
 <li>Break the full-mesh requirement</li>
 <li>Scale iBGP cleanly</li>
 <li>Ensure routes learned from one client reach other clients</li>
-</ul><p>In larger AS designs, Route Reflectors are not optional; they’re essential.</p><h2 id="Loop-Prevention-in-Route-Reflector-Designs">Loop Prevention in Route Reflector Designs</h2><p>When you break the full-mesh rule, you introduce a new problem:</p><p>If routers are reflecting routes to each other, how do we prevent routing loops inside the same AS?</p><p>Route Reflectors solve this using two special attributes:</p><h3 id="Originator-ID">Originator ID</h3><p>When a Route Reflector reflects a route, it attaches an <strong>Originator ID</strong>.</p><p>This value represents the router that originally injected the route into iBGP.</p><p>If a router sees a reflected route with its own Originator ID, it will drop it.</p><p>This prevents a route from looping back to the router that started it.</p><hr><h3 id="Cluster-ID-and-Cluster-List">Cluster ID and Cluster List</h3><p>Each Route Reflector has a <strong>cluster-id</strong>.</p><p>When a route is reflected, the RR adds its cluster ID to a <strong>cluster list</strong> inside the BGP update.</p><p>If another Route Reflector receives a route and sees its own cluster ID already in the cluster list, it rejects the route.</p><p>This prevents reflection loops between multiple Route Reflectors.</p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\RR_loop_prevention_clust_lists_etc.png" alt=""></p><p>Once you have this down, repeat it for the routers 4, 14, 18, and 17.</p>
+</ul><p>In larger AS designs, Route Reflectors are not optional; they’re essential.</p><h2 id="Loop-Prevention-in-Route-Reflector-Designs">Loop Prevention in Route Reflector Designs</h2><p>When you break the full-mesh rule, you introduce a new problem:</p><p>If routers are reflecting routes to each other, how do we prevent routing loops inside the same AS?</p><p>Route Reflectors solve this using two special attributes:</p><h3 id="Originator-ID">Originator ID</h3><p>When a Route Reflector reflects a route, it attaches an <strong>Originator ID</strong>.</p><p>This value represents the router that originally injected the route into iBGP.</p><p>If a router sees a reflected route with its own Originator ID, it will drop it.</p><p>This prevents a route from looping back to the router that started it.</p><hr><h3 id="Cluster-ID-and-Cluster-List">Cluster ID and Cluster List</h3><p>Each Route Reflector has a <strong>cluster-id</strong>.</p><p>When a route is reflected, the RR adds its cluster ID to a <strong>cluster list</strong> inside the BGP update.</p><p>If another Route Reflector receives a route and sees its own cluster ID already in the cluster list, it rejects the route.</p><p>This prevents reflection loops between multiple Route Reflectors.</p><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/RR_loop_prevention_clust_lists_etc.png" alt=""></p><p>Once you have this down, repeat it for the routers 4, 14, 18, and 17.</p>
 </section>
 <section>
 <h2 id="iBGP-Confederation-R13-and-R15-Example">iBGP Confederation: R13 and R15 Example</h2><p>For routers <strong>R13</strong> and <strong>R15</strong>, we’re using a <strong>BGP Confederation</strong> approach instead of Route Reflectors. While both methods solve iBGP scaling problems, confederations offer a slightly different trade-off that can be useful in certain designs.</p><hr><h3 id="Why-Choose-a-Confederation">Why Choose a Confederation?</h3><ul>
@@ -222,7 +231,7 @@ neighbor 13.13.13.13 remote-as 65444
 neighbor 13.13.13.13 update-source Loopback0
 neighbor 13.13.13.13 next-hop-self
 
-</code></pre><hr><h3 id="Show-ip-bgp-R13">Show ip bgp R13</h3><p><img src="images\Engineering_BGP_From_Peering_to_Policy\confedrations_show_ip_bgp_R13.png" alt=""></p><p><strong>Key Points to Notice:</strong></p><p><code>*&gt;</code> – marks the best path selected by BGP for each prefix.</p><p><code>15.15.15.15/32</code> – learned via iBGP from R15 (sub-AS 65445), AS Path shows <code>(65445)</code>.</p><p><code>16.16.16.16/32</code> – learned from eBGP peers, AS Path reflects the external AS.</p><p><code>Next Hop</code> – IP of the neighbor from which the route was learned. next-hop-self ensures iBGP peers see R13 as the next hop.</p><p>Confirms that <strong>OSPF-redistributed networks</strong> are appearing in the BGP table.</p><hr><h3 id="Show-ip-bgp-R5">Show ip bgp R5</h3><p><img src="images\Engineering_BGP_From_Peering_to_Policy\confedrations_show_ip_bgp_R5.png" alt=""></p><p><strong>Key Points to Notice</strong></p><ul>
+</code></pre><hr><h3 id="Show-ip-bgp-R13">Show ip bgp R13</h3><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/confedrations_show_ip_bgp_R13.png" alt=""></p><p><strong>Key Points to Notice:</strong></p><p><code>*&gt;</code> – marks the best path selected by BGP for each prefix.</p><p><code>15.15.15.15/32</code> – learned via iBGP from R15 (sub-AS 65445), AS Path shows <code>(65445)</code>.</p><p><code>16.16.16.16/32</code> – learned from eBGP peers, AS Path reflects the external AS.</p><p><code>Next Hop</code> – IP of the neighbor from which the route was learned. next-hop-self ensures iBGP peers see R13 as the next hop.</p><p>Confirms that <strong>OSPF-redistributed networks</strong> are appearing in the BGP table.</p><hr><h3 id="Show-ip-bgp-R5">Show ip bgp R5</h3><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/confedrations_show_ip_bgp_R5.png" alt=""></p><p><strong>Key Points to Notice</strong></p><ul>
 <li><code>*&gt;</code> – best path selected by BGP for each network.</li>
 <li><code>15.15.15.15/32</code> – learned via eBGP from R13 (sub-AS 65444).</li>
 <li><strong>AS Path</strong> shows <code>?</code> for internal confederation routes because R5 is external.</li>
@@ -286,8 +295,8 @@ neighbor 12.12.12.12 route-map PREFER-R12 in
 <li>R11 prefers routes from R12.</li>
 <li>Other routers in AS 3 are unaffected.<br>
 <code>show ip bgp </code></li>
-</ul><p><img src="images\Engineering_BGP_From_Peering_to_Policy\R11_Weight_show_ip_bgp.png" alt=""></p><p>Traceoute:<br>
-<img src="images\Engineering_BGP_From_Peering_to_Policy\R11_Weight_traceroute.png" alt=""></p><hr><h2 id="What-is-Local-Preference">What is Local Preference?</h2><p><strong>Local Preference (Local-Pref)</strong> is a well-known discretionary BGP attribute used to influence outbound path selection across the entire AS.</p><ul>
+</ul><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/R11_Weight_show_ip_bgp.png" alt=""></p><p>Traceoute:<br>
+<img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/R11_Weight_traceroute.png" alt=""></p><hr><h2 id="What-is-Local-Preference">What is Local Preference?</h2><p><strong>Local Preference (Local-Pref)</strong> is a well-known discretionary BGP attribute used to influence outbound path selection across the entire AS.</p><ul>
 <li>Default: <code>100</code></li>
 <li>Higher is better</li>
 <li>Advertised to all iBGP peers</li>
@@ -303,8 +312,8 @@ neighbor 8.8.8.8 route-map PREFER-R8 in
 <li>R6 prefers R8’s path.</li>
 <li>R6 advertises a higher Local-Pref to all iBGP neighbors.</li>
 <li>All routers inside AS 2 now prefer exiting via R8.</li>
-</ul><hr><p>R6 <code> show ip bgp</code></p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\R6_Local_Prefrence_sh_ip_bgp.png" alt=""></p><p>Traceroute:<br>
-<img src="images\Engineering_BGP_From_Peering_to_Policy\R6_Local_Prefrence_traceroute.png" alt=""></p><h2 id="Key-Differences">Key Differences</h2>
+</ul><hr><p>R6 <code> show ip bgp</code></p><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/R6_Local_Prefrence_sh_ip_bgp.png" alt=""></p><p>Traceroute:<br>
+<img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/R6_Local_Prefrence_traceroute.png" alt=""></p><h2 id="Key-Differences">Key Differences</h2>
 <table style="border-collapse: collapse; width: 60%; text-align: left;"> <thead style="background-color: #f2f2f2;"> <tr> <th style="padding: 8px; border: 1px solid #ddd;">Attribute</th> <th style="padding: 8px; border: 1px solid #ddd;">Weight</th> <th style="padding: 8px; border: 1px solid #ddd;">Local Preference</th> </tr> </thead> <tbody> <tr> <td style="padding: 8px; border: 1px solid #ddd;">Scope</td> <td style="padding: 8px; border: 1px solid #ddd;">Single router only</td> <td style="padding: 8px; border: 1px solid #ddd;">Entire AS</td> </tr> <tr> <td style="padding: 8px; border: 1px solid #ddd;">Propagated?</td> <td style="padding: 8px; border: 1px solid #ddd;">No</td> <td style="padding: 8px; border: 1px solid #ddd;">Yes (within iBGP)</td> </tr> <tr> <td style="padding: 8px; border: 1px solid #ddd;">Default Value</td> <td style="padding: 8px; border: 1px solid #ddd;">0 (32768 if local)</td> <td style="padding: 8px; border: 1px solid #ddd;">100</td> </tr> <tr> <td style="padding: 8px; border: 1px solid #ddd;">Higher or Lower?</td> <td style="padding: 8px; border: 1px solid #ddd;">Higher is preferred</td> <td style="padding: 8px; border: 1px solid #ddd;">Higher is preferred</td> </tr> <tr> <td style="padding: 8px; border: 1px solid #ddd;">Standard?</td> <td style="padding: 8px; border: 1px solid #ddd;">Cisco proprietary</td> <td style="padding: 8px; border: 1px solid #ddd;">Standard BGP attribute</td> </tr> </tbody> </table>
 </section>
 <section>
@@ -329,7 +338,7 @@ router bgp 1
 neighbor 5.5.5.5 route-map PREPEND-ISP-B out
 
 </code></pre><p>Now, instead of advertising:</p><p><code>1</code></p><p>You advertise:</p><p><code>1 65002 65002 65002 65002 65002 65002 65002</code></p><p>To the outside world, that path looks longer and therefore less desirable.</p><h4 id="Result">Result:</h4><p>R5<br>
-<img src="images\Engineering_BGP_From_Peering_to_Policy\R5_AS_Prepending_show_ip_bgp.png" alt=""></p><p><img src="images\Engineering_BGP_From_Peering_to_Policy\R5_AS_Prepending_traceroute.png" alt=""></p>
+<img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/R5_AS_Prepending_show_ip_bgp.png" alt=""></p><p><img loading="lazy" decoding="async" src="images/Engineering_BGP_From_Peering_to_Policy/R5_AS_Prepending_traceroute.png" alt=""></p>
 </section>
 <section>
 <h3 id="MED-Multi-Exit-Discriminator-Comparison">MED (Multi-Exit Discriminator) Comparison</h3><p>After understanding <strong>Weight</strong>, <strong>Local Preference</strong>, and <strong>AS-Path Prepending</strong>, the next attribute in the BGP decision process is:</p><p>MED is used to influence <strong>how a neighboring AS sends traffic into your AS when multiple entry points exist</strong>.</p><hr><h2 id="What-is-MED">What is MED?</h2><p>MED is a <strong>non-transitive BGP attribute</strong> that suggests to an external neighbor:</p><blockquote>

@@ -3,39 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zabbix SNMP Project</title>
+  <title>Zabbix SNMP Project | Holden Weber</title>
   <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="Blog_Post.css">
-  <!-- Social Embed -->
-<meta property="og:title" content="Holden Weber – IT Blog">
-<meta property="og:description" content="Networking, Linux, automation, and home lab writeups.">
-<meta property="og:image" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-<meta property="og:url" content="https://holdenweber.com/">
-<meta property="og:type" content="website">
-
-<meta name="twitter:card" content="https://graphicalnetworks.com/wp-content/uploads/2018/06/logical-network-diagram-example.png">
-
+  <meta name="description" content="Step-by-step SNMP monitoring setup in Zabbix, including secure monitoring with SNMP v3 for network management.">
+  <link rel="canonical" href="https://holdenweber.com/ZabbixSNMP.html">
+  <meta property="og:site_name" content="Holden Weber">
+  <meta property="og:title" content="Zabbix SNMP Project">
+  <meta property="og:description" content="Step-by-step SNMP monitoring setup in Zabbix, including secure monitoring with SNMP v3 for network management.">
+  <meta property="og:image" content="https://holdenweber.com/images/Blog-Pics/zabbix.png">
+  <meta property="og:url" content="https://holdenweber.com/ZabbixSNMP.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
 </head>
 <body>
-  <div id="mySidenav" class="sidenav">
-    <a href="index.html">Home</a>
-    <a href="Blog.html">Blog</a>
-    <a href="about.html">About Me</a>
-    <a href="Holden_Weber_Resume.html">Resume</a>
-  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <span onclick="openNav()">
-    <div class="hamburger">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-  </span>
-<body>
-<header>
-    <h1>Zabbix SNMP Project</h1>
+  <!-- Top bar -->
+  <header class="site-bar">
+    <a class="brand" href="index.html" aria-label="Holden Weber, home"><span class="brand-user">holden</span>@weber<span class="brand-path">:~$</span><span class="brand-cursor" aria-hidden="true"></span></a>
+
+    <nav id="mySidenav" class="sidenav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Blog.html">Blog</a>
+      <a href="about.html">About Me</a>
+      <a href="Holden_Weber_Resume.html">Resume</a>
+    </nav>
+
+    <button type="button" class="hamburger" onclick="openNav()" aria-label="Open menu" aria-controls="mySidenav" aria-expanded="false">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
   </header>
-  <main>
+<header class="page-header">
+    <a class="back-link" href="Blog.html">← All posts</a>
+    <h1>Zabbix SNMP Project</h1>
+    <p class="post-meta"><time datetime="2024-03-20">March 20, 2024</time> · 4 min read</p>
+  </header>
+  <main id="main-content">
     <section>
       <h2>Introduction</h2>
       <p>This paper will explain SNMP, its importance in network management, how it works, and discuss SNMP features in several monitoring products, both commercial and open-source. It also covers the installation of an open-source monitoring tool and security considerations.</p>
@@ -175,7 +186,7 @@
         
         <li>Choose Ubuntu platform, select MySQL as the database, and Apache as the web server.</li>
         <figure>
-          <img src="imagesSNMP/image14.png" alt="Zabbix Setup Selection" width="100%">
+          <img loading="lazy" decoding="async" src="imagesSNMP/image14.png" alt="Zabbix Setup Selection" width="100%">
           <figcaption>Zabbix Setup Selection</figcaption>
         </figure>
 
@@ -234,7 +245,7 @@ mysql&gt; quit;
           <li>Complete the installation and log in using the default credentials: Admin / zabbix.</li>
         </ul>
         <figure>
-          <img src="imagesSNMP/image6.png" alt="Zabbix Front-End Complete" width="100%">
+          <img loading="lazy" decoding="async" src="imagesSNMP/image6.png" alt="Zabbix Front-End Complete" width="100%">
           <figcaption>Completed Zabbix Front-End Installation</figcaption>
         </figure>
       </ol>
@@ -246,7 +257,7 @@ mysql&gt; quit;
         <li>Configure the agent with the correct server IP and hostname.</li>
         <li>Add the host to Zabbix under "Data Collection" > "Hosts."</li>
         <figure>
-          <img src="imagesSNMP/image1.png" alt="Adding Host in Zabbix" width="100%">
+          <img loading="lazy" decoding="async" src="imagesSNMP/image1.png" alt="Adding Host in Zabbix" width="100%">
           <figcaption>Adding a Host in Zabbix</figcaption>
         </figure>
       </ol>
@@ -273,7 +284,7 @@ mysql&gt; quit;
           <li>Set up recovery operation to notify Admin on recovery</li>
         </ul>
         <figure>
-          <img src="imagesSNMP/image17.png" alt="Configuring Alerts in Zabbix" width="100%">
+          <img loading="lazy" decoding="async" src="imagesSNMP/image17.png" alt="Configuring Alerts in Zabbix" width="100%">
           <figcaption>Configuring Alerts in Zabbix</figcaption>
         </figure>
       </ol>
